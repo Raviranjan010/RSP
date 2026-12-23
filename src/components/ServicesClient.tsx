@@ -64,7 +64,7 @@ export function ServicesClient() {
               </div>
 
               <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-[#4C5A54]">
-                <span className="inline-flex items-center gap-1 font-medium text-[#B89458]">
+                <span className="inline-flex items-center gap-1 font-medium text-[#735624]">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                   {service.duration}
                 </span>

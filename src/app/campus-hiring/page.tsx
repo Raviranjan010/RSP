@@ -67,7 +67,7 @@ export default function CampusHiringPage() {
           </div>
 
           <div className="space-y-4 rounded-3xl border border-[#D9DFDA] bg-[#DCE7DF]/40 p-7 lg:col-span-5">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#B89458]">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#735624]">
               <Building2 className="h-4 w-4" aria-hidden="true" />
               Official HR Contact
             </div>
@@ -134,7 +134,7 @@ export default function CampusHiringPage() {
                 <div className="mt-5 border-t border-[#D9DFDA] pt-4">
                   <Link
                     href={`/careers/${role.slug}/`}
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#103B32] hover:text-[#B89458]"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#103B32] hover:text-[#735624]"
                   >
                     View Role Specification
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

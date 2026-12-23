@@ -50,7 +50,7 @@ export function FaqClient() {
                 className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
               >
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#B89458]">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#735624]">
                     {faq.category}
                   </span>
                   <h2 className="mt-0.5 font-serif text-lg font-semibold text-[#103B32]">

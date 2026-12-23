@@ -43,7 +43,7 @@ export default function TechnologyPage() {
         <div>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
                 Product & Analytics Roadmap
               </p>
               <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32]">
@@ -72,7 +72,7 @@ export default function TechnologyPage() {
                   <h3 className="mt-4 font-serif text-lg font-semibold text-[#103B32]">
                     {project.name}
                   </h3>
-                  <p className="mt-1 text-xs font-medium text-[#B89458]">{project.purpose}</p>
+                  <p className="mt-1 text-xs font-medium text-[#735624]">{project.purpose}</p>
                   <p className="mt-3 text-xs leading-relaxed text-[#4C5A54]">
                     {project.summary}
                   </p>
@@ -84,7 +84,7 @@ export default function TechnologyPage() {
 
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="rounded-3xl border border-[#D9DFDA] bg-[#DCE7DF]/40 p-8 lg:col-span-7">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#B89458]">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#735624]">
               <Code2 className="h-4 w-4" aria-hidden="true" />
               Technology Stack
             </div>

@@ -89,7 +89,7 @@ export function CareersClient() {
       {/* Culture & Technology Link */}
       <section className="grid items-center gap-10 lg:grid-cols-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
             Work Culture & Mentorship
           </p>
           <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32]">
@@ -134,7 +134,7 @@ export function CareersClient() {
 
       {/* Why Work With RSP */}
       <section>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
           Why Work With RSP
         </p>
         <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32]">
@@ -165,7 +165,7 @@ export function CareersClient() {
       <section id="openings">
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
               Openings & Internship Tracks
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32]">
@@ -174,7 +174,7 @@ export function CareersClient() {
           </div>
           <Link
             href="/campus-hiring/"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#103B32] hover:text-[#B89458]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#103B32] hover:text-[#735624]"
           >
             Placement Officer Portal
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -364,7 +364,7 @@ export function CareersClient() {
         </div>
 
         <div className="rounded-3xl border border-[#D9DFDA] bg-white p-8 lg:col-span-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
             Hiring Procedure
           </p>
           <h2 className="mt-2 font-serif text-2xl font-semibold text-[#103B32]">
@@ -376,7 +376,7 @@ export function CareersClient() {
                 key={item.step}
                 className="rounded-2xl border border-[#D9DFDA] bg-[#FAF8F3] p-4"
               >
-                <span className="font-serif text-xl font-semibold text-[#B89458]">
+                <span className="font-serif text-xl font-semibold text-[#735624]">
                   {item.step}
                 </span>
                 <h3 className="mt-1 font-serif text-base font-semibold text-[#103B32]">
@@ -419,7 +419,7 @@ export function CareersClient() {
 
       {/* Recruitment FAQs */}
       <section>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
           Internship FAQs
         </p>
         <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32]">

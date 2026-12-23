@@ -28,7 +28,7 @@ export function ContactFormCard() {
   if (prepared) {
     return (
       <div className="rounded-3xl border border-[#B89458]/60 bg-white p-6 shadow-sm sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#B89458]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#735624]">
           Enquiry Draft Prepared
         </p>
         <h3 className="mt-1 font-serif text-2xl font-semibold text-[#103B32]">

@@ -46,7 +46,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-12">
           <Reveal className="space-y-4 text-sm leading-relaxed text-[#1D2925]/85 sm:text-base lg:col-span-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
               Our Story
             </p>
             <h2 className="font-serif text-3xl font-semibold text-[#103B32]">
@@ -159,7 +159,7 @@ export default function AboutPage() {
                       <h3 className="font-serif text-xl font-semibold text-[#103B32]">
                         {leader.name}
                       </h3>
-                      <p className="text-xs font-medium text-[#B89458]">{leader.designation}</p>
+                      <p className="text-xs font-medium text-[#735624]">{leader.designation}</p>
                       <p className="mt-2 text-sm text-[#4C5A54]">{leader.bio}</p>
                     </div>
                   </div>
@@ -178,7 +178,7 @@ export default function AboutPage() {
                   key={ms.phase}
                   className="rounded-2xl border border-[#D9DFDA] bg-white p-5"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#B89458]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#735624]">
                     {ms.phase}
                   </p>
                   <h3 className="mt-2 font-serif text-lg font-semibold text-[#103B32]">
@@ -192,7 +192,7 @@ export default function AboutPage() {
 
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#D9DFDA] bg-white p-8">
             <div className="space-y-1">
-              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#B89458]">
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#735624]">
                 <HeartHandshake className="h-4 w-4" aria-hidden="true" />
                 Explore Further
               </p>

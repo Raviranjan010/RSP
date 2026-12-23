@@ -172,7 +172,7 @@ export function InternshipDetailPage({ role }: { role: JobRole }) {
         <div>
           <Link
             href="/careers/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#103B32] hover:text-[#B89458]"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#103B32] hover:text-[#735624]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Careers

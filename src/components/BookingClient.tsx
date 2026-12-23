@@ -71,7 +71,7 @@ export function BookingClient() {
   if (draftReady) {
     return (
       <div className="mx-auto max-w-3xl rounded-3xl border border-[#B89458]/60 bg-white p-8 shadow-sm">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#B89458]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#735624]">
           Request Ready to Send
         </p>
         <h2 className="mt-1 font-serif text-3xl font-semibold text-[#103B32]">

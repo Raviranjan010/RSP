@@ -32,7 +32,7 @@ export function TeamClient() {
               key={dept.department}
               className="rounded-2xl border border-[#D9DFDA] bg-white p-6"
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#B89458]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#735624]">
                 Department
               </p>
               <h3 className="mt-1 font-serif text-xl font-semibold text-[#103B32]">
@@ -97,7 +97,7 @@ export function TeamClient() {
                   <h2 className="mt-1 font-serif text-xl font-semibold text-[#103B32]">
                     {member.name}
                   </h2>
-                  <p className="text-xs font-medium text-[#B89458]">{member.designation}</p>
+                  <p className="text-xs font-medium text-[#735624]">{member.designation}</p>
                 </div>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-[#4C5A54]">{member.bio}</p>
@@ -113,7 +113,7 @@ export function TeamClient() {
                   href={member.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#103B32] hover:text-[#B89458]"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#103B32] hover:text-[#735624]"
                 >
                   <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
                   LinkedIn Profile

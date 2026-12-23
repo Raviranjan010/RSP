@@ -81,7 +81,7 @@ export function GalleryClient() {
               />
             </div>
             <div className="p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#B89458]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#735624]">
                 {item.category}
               </p>
               <h2 className="mt-1 font-serif text-xl font-semibold text-[#103B32]">
@@ -153,7 +153,7 @@ export function GalleryClient() {
             </div>
 
             <div className="p-6">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#B89458]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#735624]">
                 {active.category}
               </p>
               <h3 id="lightbox-title" className="mt-1 font-serif text-2xl font-semibold text-[#103B32]">

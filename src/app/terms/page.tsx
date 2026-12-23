@@ -14,7 +14,7 @@ export function TermsContent() {
   return (
     <article className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
       <Breadcrumbs items={[{ label: "Terms and Conditions" }]} />
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
         Legal & Governance
       </p>
       <h1 className="mt-2 font-serif text-4xl font-semibold text-[#103B32]">

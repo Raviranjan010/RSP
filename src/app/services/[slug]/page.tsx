@@ -172,7 +172,7 @@ export default async function ServiceDetailPage({
         <div className="mt-12 border-t border-[#D9DFDA] pt-6">
           <Link
             href="/services/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#103B32] hover:text-[#B89458]"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#103B32] hover:text-[#735624]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to all services

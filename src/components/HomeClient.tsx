@@ -67,7 +67,7 @@ export function HomeClient() {
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36">
-          <Reveal className="max-w-2xl">
+          <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#B89458]/60 bg-[#0A2922]/70 px-4 py-1.5 text-xs font-medium tracking-wide text-[#E7D7BA]">
               {COMPANY.tagline} • {COMPANY.headquarters}
             </span>
@@ -94,7 +94,7 @@ export function HomeClient() {
                 Contact Our Team
               </Link>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -102,7 +102,7 @@ export function HomeClient() {
       <section id="about" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
               About {COMPANY.name}
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32] sm:text-4xl">
@@ -123,7 +123,7 @@ export function HomeClient() {
             <div className="mt-7 flex flex-wrap gap-5">
               <Link
                 href="/about/"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#103B32] hover:text-[#B89458]"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#103B32] hover:text-[#735624]"
               >
                 Read about RSP Wellness
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -180,7 +180,7 @@ export function HomeClient() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
                 Our Services
               </p>
               <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32] sm:text-4xl">
@@ -193,7 +193,7 @@ export function HomeClient() {
             </div>
             <Link
               href="/services/"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#103B32] hover:text-[#B89458]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#103B32] hover:text-[#735624]"
             >
               View all services
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -223,7 +223,7 @@ export function HomeClient() {
                         {service.price}
                       </span>
                     </div>
-                    <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#B89458]">
+                    <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#735624]">
                       <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                       {service.duration} • {service.deliveryModes.join(" / ")}
                     </p>
@@ -255,7 +255,7 @@ export function HomeClient() {
       {/* Why choose RSP */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
             Why Choose RSP
           </p>
           <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32] sm:text-4xl">
@@ -301,7 +301,7 @@ export function HomeClient() {
             {HOW_IT_WORKS.map((item, idx) => (
               <Reveal key={item.step} delay={idx * 0.05}>
                 <div className="flex h-full flex-col rounded-3xl border border-[#FAF8F3]/15 bg-[#0A2922]/80 p-6">
-                  <span className="font-serif text-3xl font-semibold text-[#B89458]">
+                  <span className="font-serif text-3xl font-semibold text-[#E7D7BA]">
                     {item.step}
                   </span>
                   <h3 className="mt-3 font-serif text-xl font-semibold text-[#FAF8F3]">
@@ -321,7 +321,7 @@ export function HomeClient() {
       <section id="team" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
               Our Team
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32] sm:text-4xl">
@@ -335,7 +335,7 @@ export function HomeClient() {
           </div>
           <Link
             href="/team/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#103B32] hover:text-[#B89458]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#103B32] hover:text-[#735624]"
           >
             View team overview
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -346,7 +346,7 @@ export function HomeClient() {
           {TEAM_DEPARTMENTS.slice(0, 4).map((dept, idx) => (
             <Reveal key={dept.department} delay={idx * 0.04}>
               <div className="h-full rounded-2xl border border-[#D9DFDA] bg-white p-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#B89458]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#735624]">
                   Department
                 </p>
                 <h3 className="mt-1 font-serif text-lg font-semibold text-[#103B32]">
@@ -364,7 +364,7 @@ export function HomeClient() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
                 Gallery Preview
               </p>
               <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32] sm:text-4xl">
@@ -377,7 +377,7 @@ export function HomeClient() {
             </div>
             <Link
               href="/gallery/"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#103B32] hover:text-[#B89458]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#103B32] hover:text-[#735624]"
             >
               Explore full gallery
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -399,7 +399,7 @@ export function HomeClient() {
                     />
                   </div>
                   <figcaption className="p-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#B89458]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#735624]">
                       {item.category}
                     </p>
                     <p className="mt-1 font-serif text-base font-semibold text-[#103B32]">
@@ -454,7 +454,7 @@ export function HomeClient() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
                 FAQs
               </p>
               <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32]">
@@ -463,7 +463,7 @@ export function HomeClient() {
             </div>
             <Link
               href="/faq/"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#103B32] hover:text-[#B89458]"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#103B32] hover:text-[#735624]"
             >
               All FAQs
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -511,7 +511,7 @@ export function HomeClient() {
         <div className="grid gap-10 lg:grid-cols-12">
           <Reveal className="space-y-6 lg:col-span-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89458]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
                 Contact {COMPANY.name}
               </p>
               <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32] sm:text-4xl">
