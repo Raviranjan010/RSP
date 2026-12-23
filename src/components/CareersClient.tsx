@@ -1,153 +1,143 @@
-"use client";
-
 import Link from "next/link";
 import {
   ArrowRight,
   Briefcase,
   ExternalLink,
   GraduationCap,
+  Info,
   Mail,
   ShieldAlert,
   Sparkles,
   Users,
 } from "lucide-react";
-import { COMPANY, FULLTIME_ROLES, INTERNSHIP_ROLES } from "@/data/site";
+import { COMPANY } from "@/data/company";
+import { ACTIVE_INTERNSHIP_ROLES, INTERNSHIP_ROLES } from "@/data/careers";
+import { SOCIAL_LINKS } from "@/data/social";
 
 const WHY_JOIN = [
   {
-    title: "Real Operational Ownership",
+    title: "Operational Ownership",
     description:
-      "Work directly with founders and leads on scheduling, analytics, customer experience, and digital systems.",
+      "Contribute to real workflows across service discovery, scheduling, analytics, and hospitality.",
     icon: Briefcase,
   },
   {
     title: "Structured Mentorship",
     description:
-      "Clear 3-month internship milestones, weekly check-ins, and verified completion documentation.",
+      "Defined internship goals, regular reviews, and practical engineering or analytics feedback.",
     icon: GraduationCap,
   },
   {
-    title: "Cross-Functional Exposure",
+    title: "Cross-Functional Work",
     description:
-      "Collaborate across wellness operations, technology, UI/UX design, and Delhi NCR growth.",
+      "Collaborate directly with operations, customer support, and technical leads.",
     icon: Users,
   },
   {
-    title: "Respectful Work Culture",
+    title: "Respectful Environment",
     description:
-      "Calm, ethical workplace standards with transparent role expectations and flexible hybrid coordination.",
+      "Ethical standards, transparent expectations, and zero-fee hiring commitments.",
     icon: Sparkles,
   },
 ];
 
-const HIRING_PROCESS = [
+const HIRING_PROCEDURE = [
   {
     step: "01",
-    title: "External Application",
+    title: "Approved External Application",
     detail:
-      "Apply through our designated external application form, campus placement cell, or official HR email.",
+      "When an opening is active, applicants apply through the listed external application platform.",
   },
   {
     step: "02",
-    title: "Introductory Call",
-    detail: "A 15-minute alignment call covering your background, interests, and availability.",
+    title: "Profile & Project Review",
+    detail:
+      "Shortlisting based on relevant coursework, practical projects, and availability.",
   },
   {
     step: "03",
-    title: "Practical Assessment",
-    detail: "A focused role-relevant task or therapy demonstration with our team lead.",
+    title: "Discussion & Task",
+    detail:
+      "An introductory conversation followed by a focused, role-relevant assessment.",
   },
   {
     step: "04",
-    title: "Offer & Onboarding",
-    detail: "Confirmed mentorship plan, timeline, and formal offer documentation.",
-  },
-];
-
-const EXTERNAL_PLATFORMS = [
-  {
-    name: "Official HR Email Application",
-    purpose: "Direct resume & portfolio review via contact@rspwellness.in",
-    href: `mailto:${COMPANY.email}?subject=${encodeURIComponent(
-      "RSP Wellness Career / Internship Application"
-    )}`,
-  },
-  {
-    name: "LinkedIn",
-    purpose: "Company updates & professional openings",
-    href: COMPANY.linkedin,
-  },
-  {
-    name: "Campus Placement Collaboration",
-    purpose: "University placement cell coordination",
-    href: "/campus-hiring/",
+    title: "Confirmation & Onboarding",
+    detail:
+      "Formal offer documentation, mentorship assignment, and clear schedule confirmation.",
   },
 ];
 
 const RECRUITMENT_FAQS = [
   {
-    q: "Are RSP Wellness internships open to final-year and pre-final-year students?",
-    a: "Yes. Students pursuing B.Tech, BCA, BBA, MBA, Design, or related programmes can apply for 3-month internships when cohort openings are active.",
+    q: "How do I know when an internship opening is active?",
+    a: "Confirmed openings are marked as Active on this page along with an official external application link and deadline.",
   },
   {
-    q: "Why does RSP Wellness use external application platforms or official email?",
-    a: "Keeping this website purely static protects student privacy—no resumes or personal candidate data are ever stored in public web files or GitHub repositories.",
+    q: "Why does RSP Wellness use external platforms instead of storing resumes here?",
+    a: "This static website never collects or stores candidate resumes or personal files in public code repositories.",
   },
   {
-    q: "Does RSP charge any registration or security deposit fee?",
-    a: "Never. RSP Wellness does not charge candidates any application, interview, registration, or deposit fees at any stage.",
+    q: "Does RSP charge any application or registration fee?",
+    a: "Never. RSP Wellness does not charge candidates any fee at any stage of recruitment.",
   },
 ];
 
 export function CareersClient() {
   return (
     <div className="space-y-20">
-      {/* 1. Life at RSP */}
+      {/* Culture & Technology Link */}
       <section className="grid items-center gap-10 lg:grid-cols-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
             Work Culture & Mentorship
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-[#163D32]">
-            Calm Discipline Meets High-Ownership Execution
+          <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32]">
+            Calm Hospitality Meets Practical Engineering & Analytics
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#202823]/85 sm:text-base">
-            We are a compact {COMPANY.teamSizeLabel} team operating across wellness therapy,
-            hygiene leadership, client care, and digital tooling in {COMPANY.headquarters}. Every
-            contributor sees the direct customer impact of their work—whether preparing a therapy
-            room or improving scheduling analytics.
+          <p className="mt-4 text-sm leading-relaxed text-[#1D2925]/85 sm:text-base">
+            Our {COMPANY.teamSizeLabel} organization in {COMPANY.headquarters} combines personal
+            wellness services with operational tooling and data reporting. Explore how our
+            technology projects support service quality.
           </p>
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/life-at-rsp/"
-              className="inline-flex items-center gap-2 rounded-full border border-[#163D32] px-5 py-2.5 text-xs font-semibold text-[#163D32] hover:bg-[#163D32]/5"
+              className="inline-flex items-center gap-2 rounded-full border border-[#103B32] px-5 py-2.5 text-xs font-semibold text-[#103B32] hover:bg-[#DCE7DF]/40"
             >
-              Read Life at RSP
-              <ArrowRight className="h-3.5 w-3.5" />
+              Life at RSP
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
             <Link
               href="/technology/"
-              className="inline-flex items-center gap-2 rounded-full bg-[#163D32] px-5 py-2.5 text-xs font-semibold text-[#FAF8F3] hover:bg-[#0F2B23]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#103B32] px-5 py-2.5 text-xs font-semibold text-[#FAF8F3] hover:bg-[#0A2922]"
             >
               Explore Technology at RSP
             </Link>
           </div>
         </div>
-        <div className="overflow-hidden rounded-3xl border border-[#E2DDD0] bg-[#F2EFE7]">
+
+        <div className="overflow-hidden rounded-3xl border border-[#D9DFDA] bg-white">
           <img
-            src="/images/team-rsp.jpg"
-            alt="RSP Wellness team members at our Delhi NCR centre"
-            className="aspect-16/10 w-full object-cover"
+            src="/images/services/corporate-wellness.webp"
+            alt="Illustrative RSP Wellness modern collaborative lounge environment"
+            width={960}
+            height={720}
+            loading="lazy"
+            className="aspect-4/3 w-full object-cover"
           />
+          <p className="px-5 py-3 text-xs text-[#4C5A54]">
+            Illustrative workplace aesthetic.
+          </p>
         </div>
       </section>
 
-      {/* 2. Why Join Us */}
+      {/* Why Work With RSP */}
       <section>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
-          Why Work With RSP?
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
+          Why Work With RSP
         </p>
-        <h2 className="mt-2 font-serif text-3xl font-semibold text-[#163D32]">
+        <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32]">
           Built for Learning, Craft & Accountability
         </h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -156,224 +146,263 @@ export function CareersClient() {
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-[#E2DDD0] bg-white/80 p-6"
+                className="rounded-2xl border border-[#D9DFDA] bg-white p-6"
               >
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#163D32] text-[#C6A46C]">
-                  <Icon className="h-5 w-5" />
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#103B32] text-[#B89458]">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 font-serif text-lg font-semibold text-[#163D32]">
+                <h3 className="mt-4 font-serif text-lg font-semibold text-[#103B32]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm text-[#556058]">{item.description}</p>
+                <p className="mt-2 text-sm text-[#4C5A54]">{item.description}</p>
               </div>
             );
           })}
         </div>
       </section>
 
-      {/* 3. Internships */}
-      <section id="internships">
+      {/* Active Openings OR Professional No Current Openings State */}
+      <section id="openings">
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
-              Engineering, Analytics & Growth Opportunities
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
+              Openings & Internship Tracks
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#163D32]">
-              Student Internships (3 Months)
+            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32]">
+              Current Recruitment Status
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-[#556058]">
-              Confirmed internship structure and upcoming tracks. Click a role to read full
-              eligibility, responsibilities, and selection steps.
-            </p>
           </div>
           <Link
             href="/campus-hiring/"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#163D32] hover:text-[#C6A46C]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#103B32] hover:text-[#735624]"
           >
             Placement Officer Portal
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="mt-7 grid gap-6 sm:grid-cols-2">
-          {INTERNSHIP_ROLES.map((role) => (
-            <article
-              key={role.id}
-              className="flex flex-col justify-between rounded-3xl border border-[#E2DDD0] bg-[#F2EFE7]/65 p-6"
-            >
+        {ACTIVE_INTERNSHIP_ROLES.length === 0 ? (
+          <div className="mt-7 rounded-3xl border border-[#D9DFDA] bg-white p-7 sm:p-9">
+            <div className="flex items-start gap-3">
+              <Info className="mt-1 h-6 w-6 shrink-0 text-[#B89458]" aria-hidden="true" />
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#163D32] px-3 py-1 text-xs font-medium text-[#E5D4B3]">
-                    {role.department}
-                  </span>
-                  <span className="rounded-full border border-[#C6A46C]/60 bg-white px-3 py-1 text-xs font-semibold text-[#163D32]">
-                    {role.status} • {role.duration}
-                  </span>
-                </div>
-                <h3 className="mt-3 font-serif text-2xl font-semibold text-[#163D32]">
-                  {role.title}
+                <span className="inline-block rounded-full bg-[#DCE7DF] px-3 py-1 text-xs font-semibold text-[#103B32]">
+                  No Current Openings
+                </span>
+                <h3 className="mt-3 font-serif text-2xl font-semibold text-[#103B32]">
+                  No Active Public Vacancies at This Time
                 </h3>
-                <p className="mt-1 text-xs text-[#556058]">
-                  {role.mode} • Eligibility: {role.eligibility}
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4C5A54]">
+                  We publish vacancies only when mentors, duration, stipend, and cohort dates are
+                  formally confirmed. You may still review our structured internship role templates
+                  below or contact our HR desk at{" "}
+                  <a href={`mailto:${COMPANY.hrEmail}`} className="underline text-[#103B32]">
+                    {COMPANY.hrEmail}
+                  </a>{" "}
+                  for upcoming cohort enquiries.
                 </p>
-                <p className="mt-3 text-sm text-[#202823]/85">{role.summary}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {role.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full border border-[#E2DDD0] bg-white px-3 py-1 text-xs text-[#202823]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
               </div>
-              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#E2DDD0] pt-4">
-                {role.slug && (
+            </div>
+          </div>
+        ) : (
+          <div className="mt-7 grid gap-6 md:grid-cols-2">
+            {ACTIVE_INTERNSHIP_ROLES.map((role) => (
+              <article
+                key={role.jobId}
+                className="flex flex-col justify-between rounded-3xl border border-[#D9DFDA] bg-white p-6"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-[#103B32] px-3 py-1 text-xs font-medium text-[#E7D7BA]">
+                      {role.department}
+                    </span>
+                    <span className="text-xs font-semibold text-[#103B32]">
+                      Active • {role.duration}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-serif text-2xl font-semibold text-[#103B32]">
+                    {role.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-[#4C5A54]">
+                    {role.location} • {role.workMode}
+                  </p>
+                  <p className="mt-3 text-sm text-[#1D2925]/85">{role.summary}</p>
+                </div>
+                <div className="mt-6 flex flex-wrap gap-3 border-t border-[#D9DFDA] pt-4">
                   <Link
                     href={`/careers/${role.slug}/`}
-                    className="rounded-full bg-[#163D32] px-5 py-2.5 text-xs font-semibold text-[#FAF8F3] hover:bg-[#0F2B23]"
+                    className="rounded-full bg-[#103B32] px-5 py-2.5 text-xs font-semibold text-[#FAF8F3] hover:bg-[#0A2922]"
                   >
                     View Job Description
                   </Link>
-                )}
-                <a
-                  href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(
-                    `[${role.jobId}] Application — ${role.title}`
-                  )}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#163D32] bg-white px-5 py-2.5 text-xs font-semibold text-[#163D32] hover:bg-[#163D32]/5"
-                >
-                  <Mail className="h-3.5 w-3.5" />
-                  Apply via Official Email
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. Full-Time Openings */}
-      <section id="openings">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
-          Current Openings
-        </p>
-        <h2 className="mt-2 font-serif text-3xl font-semibold text-[#163D32]">
-          Full-Time Roles in {COMPANY.headquarters}
-        </h2>
-        <div className="mt-7 grid gap-6 md:grid-cols-2">
-          {FULLTIME_ROLES.map((role) => (
-            <article
-              key={role.id}
-              className="flex flex-col justify-between rounded-3xl border border-[#E2DDD0] bg-white/90 p-6"
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#163D32]/10 px-3 py-1 text-xs font-semibold text-[#163D32]">
-                    {role.department}
-                  </span>
-                  <span className="text-xs font-medium text-[#C6A46C]">{role.location}</span>
-                </div>
-                <h3 className="mt-3 font-serif text-2xl font-semibold text-[#163D32]">
-                  {role.title}
-                </h3>
-                <p className="mt-2 text-sm text-[#556058]">{role.summary}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {role.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full border border-[#E2DDD0] bg-[#FAF8F3] px-3 py-1 text-xs text-[#202823]"
+                  {role.externalApplicationUrl && (
+                    <a
+                      href={role.externalApplicationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#103B32] px-5 py-2.5 text-xs font-semibold text-[#103B32] hover:bg-[#DCE7DF]/40"
                     >
-                      {skill}
-                    </span>
-                  ))}
+                      Apply Externally
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
-              </div>
-              <div className="mt-6 border-t border-[#E2DDD0] pt-4">
-                <a
-                  href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(
-                    `[${role.jobId}] Full-Time Application — ${role.title}`
-                  )}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#163D32] px-5 py-2.5 text-xs font-semibold text-[#FAF8F3] hover:bg-[#0F2B23]"
-                >
-                  <Mail className="h-3.5 w-3.5 text-[#C6A46C]" />
-                  Apply via Official Email
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+              </article>
+            ))}
+          </div>
+        )}
 
-      {/* 5. How to Apply & Hiring Procedure */}
-      <section className="grid gap-8 lg:grid-cols-12">
-        <div className="rounded-3xl border border-[#E2DDD0] bg-[#163D32] p-8 text-[#FAF8F3] lg:col-span-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
-            How Students Apply
+        {/* Role Templates Preview for Students & Placement Cells */}
+        <div className="mt-10">
+          <h3 className="font-serif text-2xl font-semibold text-[#103B32]">
+            Engineering & Analytics Internship Role Specifications
+          </h3>
+          <p className="mt-1 text-sm text-[#4C5A54]">
+            Preview the role templates we use for university recruitment cohorts.
           </p>
-          <h2 className="mt-2 font-serif text-2xl font-semibold sm:text-3xl">
-            Privacy-Safe Application Channels
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#FAF8F3]/85">
-            To protect applicant privacy, this public static site never collects or stores resumes.
-            Use one of our verified external channels below:
-          </p>
-          <div className="mt-6 space-y-3">
-            {EXTERNAL_PLATFORMS.map((platform) => (
-              <Link
-                key={platform.name}
-                href={platform.href}
-                className="flex items-center justify-between rounded-2xl border border-[#FAF8F3]/20 bg-[#0F2B23]/70 p-4 text-xs transition-colors hover:border-[#C6A46C]"
+          <div className="mt-5 grid gap-6 md:grid-cols-2">
+            {INTERNSHIP_ROLES.map((role) => (
+              <article
+                key={role.jobId}
+                className="flex flex-col justify-between rounded-3xl border border-[#D9DFDA] bg-[#DCE7DF]/30 p-6"
               >
                 <div>
-                  <p className="font-semibold text-[#E5D4B3]">{platform.name}</p>
-                  <p className="mt-0.5 text-[#FAF8F3]/75">{platform.purpose}</p>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-full bg-[#103B32] px-3 py-1 text-xs font-medium text-[#E7D7BA]">
+                      {role.department}
+                    </span>
+                    <span className="rounded-full border border-[#D9DFDA] bg-white px-3 py-1 text-xs font-semibold text-[#4C5A54]">
+                      {role.confirmedOpen ? "Active Opening" : "Not Currently Accepting"}
+                    </span>
+                  </div>
+                  <h4 className="mt-3 font-serif text-xl font-semibold text-[#103B32]">
+                    {role.title}
+                  </h4>
+                  <p className="mt-1 text-xs text-[#4C5A54]">
+                    Job ID: {role.jobId} • {role.eligibility}
+                  </p>
+                  <p className="mt-3 text-sm text-[#1D2925]/85">{role.summary}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {role.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-full border border-[#D9DFDA] bg-white px-3 py-1 text-xs text-[#1D2925]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <ExternalLink className="h-4 w-4 shrink-0 text-[#C6A46C]" />
-              </Link>
+                <div className="mt-6 border-t border-[#D9DFDA] pt-4">
+                  <Link
+                    href={`/careers/${role.slug}/`}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#103B32] bg-white px-5 py-2.5 text-xs font-semibold text-[#103B32] hover:bg-[#103B32] hover:text-[#FAF8F3]"
+                  >
+                    Read Full Role Specification
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
         </div>
+      </section>
 
-        <div className="rounded-3xl border border-[#E2DDD0] bg-white/85 p-8 lg:col-span-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
+      {/* Official Recruitment Contact & Hiring Procedure */}
+      <section className="grid gap-8 lg:grid-cols-12">
+        <div className="rounded-3xl border border-[#D9DFDA] bg-[#103B32] p-8 text-[#FAF8F3] lg:col-span-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E7D7BA]">
+            Official Recruitment Contact
+          </p>
+          <h2 className="mt-2 font-serif text-2xl font-semibold sm:text-3xl">
+            Privacy-Safe Application Approach
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#FAF8F3]/85">
+            Active vacancies link to approved external application forms so resumes and student data
+            are never stored in this static website.
+          </p>
+          <div className="mt-6 space-y-3">
+            <a
+              href={`mailto:${COMPANY.hrEmail}?subject=${encodeURIComponent(
+                "RSP Wellness Recruitment Enquiry"
+              )}`}
+              className="flex items-center justify-between rounded-2xl border border-[#FAF8F3]/20 bg-[#0A2922]/80 p-4 text-xs transition-colors hover:border-[#B89458]"
+            >
+              <div>
+                <p className="font-semibold text-[#E7D7BA]">Official HR Email</p>
+                <p className="mt-0.5 text-[#FAF8F3]/80">{COMPANY.hrEmail}</p>
+              </div>
+              <Mail className="h-4 w-4 shrink-0 text-[#B89458]" aria-hidden="true" />
+            </a>
+
+            <Link
+              href="/campus-hiring/"
+              className="flex items-center justify-between rounded-2xl border border-[#FAF8F3]/20 bg-[#0A2922]/80 p-4 text-xs transition-colors hover:border-[#B89458]"
+            >
+              <div>
+                <p className="font-semibold text-[#E7D7BA]">University Placement Cells</p>
+                <p className="mt-0.5 text-[#FAF8F3]/80">Campus Recruitment Portal</p>
+              </div>
+              <ArrowRight className="h-4 w-4 shrink-0 text-[#B89458]" aria-hidden="true" />
+            </Link>
+
+            {SOCIAL_LINKS.linkedin && (
+              <a
+                href={SOCIAL_LINKS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between rounded-2xl border border-[#FAF8F3]/20 bg-[#0A2922]/80 p-4 text-xs transition-colors hover:border-[#B89458]"
+              >
+                <div>
+                  <p className="font-semibold text-[#E7D7BA]">LinkedIn</p>
+                  <p className="mt-0.5 text-[#FAF8F3]/80">Company hiring updates</p>
+                </div>
+                <ExternalLink className="h-4 w-4 shrink-0 text-[#B89458]" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div className="rounded-3xl border border-[#D9DFDA] bg-white p-8 lg:col-span-7">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
             Hiring Procedure
           </p>
-          <h2 className="mt-2 font-serif text-2xl font-semibold text-[#163D32]">
+          <h2 className="mt-2 font-serif text-2xl font-semibold text-[#103B32]">
             Transparent 4-Step Selection
           </h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {HIRING_PROCESS.map((item) => (
+            {HIRING_PROCEDURE.map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-[#E2DDD0] bg-[#FAF8F3] p-4"
+                className="rounded-2xl border border-[#D9DFDA] bg-[#FAF8F3] p-4"
               >
-                <span className="font-serif text-xl font-semibold text-[#C6A46C]">
+                <span className="font-serif text-xl font-semibold text-[#735624]">
                   {item.step}
                 </span>
-                <h3 className="mt-1 font-serif text-base font-semibold text-[#163D32]">
+                <h3 className="mt-1 font-serif text-base font-semibold text-[#103B32]">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#556058]">{item.detail}</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#4C5A54]">{item.detail}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 6. Recruitment Fraud Awareness */}
-      <section className="rounded-3xl border border-[#C6A46C]/60 bg-[#FAF8F3] p-6 sm:p-8">
+      {/* Recruitment Fraud Awareness */}
+      <section className="rounded-3xl border border-[#B89458]/60 bg-white p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
-            <ShieldAlert className="mt-0.5 h-6 w-6 shrink-0 text-[#163D32]" />
+            <ShieldAlert className="mt-0.5 h-6 w-6 shrink-0 text-[#103B32]" aria-hidden="true" />
             <div>
-              <h2 className="font-serif text-xl font-semibold text-[#163D32]">
+              <h2 className="font-serif text-xl font-semibold text-[#103B32]">
                 Recruitment Fraud Awareness
               </h2>
-              <p className="mt-1 max-w-2xl text-sm text-[#556058]">
+              <p className="mt-1 max-w-2xl text-sm text-[#4C5A54]">
                 {COMPANY.name} never charges application, interview, registration, or security
-                deposit fees. Verify all recruitment communication via{" "}
-                <a href={`mailto:${COMPANY.email}`} className="underline text-[#163D32]">
-                  {COMPANY.email}
+                deposit fees. Verify all recruitment communications via{" "}
+                <a href={`mailto:${COMPANY.hrEmail}`} className="underline text-[#103B32]">
+                  {COMPANY.hrEmail}
                 </a>
                 .
               </p>
@@ -381,29 +410,29 @@ export function CareersClient() {
           </div>
           <Link
             href="/recruitment-policy/"
-            className="shrink-0 rounded-full border border-[#163D32] px-5 py-2.5 text-xs font-semibold text-[#163D32] hover:bg-[#163D32]/5"
+            className="shrink-0 rounded-full border border-[#103B32] px-5 py-2.5 text-xs font-semibold text-[#103B32] hover:bg-[#DCE7DF]/40"
           >
             Read Policy
           </Link>
         </div>
       </section>
 
-      {/* 7. Recruitment FAQs */}
+      {/* Recruitment FAQs */}
       <section>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
           Internship FAQs
         </p>
-        <h2 className="mt-2 font-serif text-3xl font-semibold text-[#163D32]">
+        <h2 className="mt-2 font-serif text-3xl font-semibold text-[#103B32]">
           Questions From Students & Applicants
         </h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {RECRUITMENT_FAQS.map((item) => (
             <div
               key={item.q}
-              className="rounded-2xl border border-[#E2DDD0] bg-white/80 p-6"
+              className="rounded-2xl border border-[#D9DFDA] bg-white p-6"
             >
-              <h3 className="font-serif text-lg font-semibold text-[#163D32]">{item.q}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#556058]">{item.a}</p>
+              <h3 className="font-serif text-lg font-semibold text-[#103B32]">{item.q}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#4C5A54]">{item.a}</p>
             </div>
           ))}
         </div>

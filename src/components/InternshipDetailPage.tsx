@@ -1,34 +1,33 @@
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Mail, ShieldAlert } from "lucide-react";
-import { COMPANY, type JobRole } from "@/data/site";
+import { ArrowLeft, CheckCircle2, ExternalLink, Info, Mail, ShieldAlert } from "lucide-react";
+import { COMPANY } from "@/data/company";
+import type { JobRole } from "@/data/careers";
+import { Breadcrumbs } from "./Breadcrumbs";
 
 export function InternshipDetailPage({ role }: { role: JobRole }) {
-  const applyMailto = `mailto:${COMPANY.email}?subject=${encodeURIComponent(
-    `Application [${role.jobId}] — ${role.title}`
-  )}&body=${encodeURIComponent(
-    `Hello ${COMPANY.name} Hiring Team,\n\nI would like to apply for ${role.title} (${role.jobId}).\n\nFull Name:\nUniversity & Degree:\nGraduation Year:\nLinkedIn URL:\nGitHub / Portfolio URL:\nNote: I have attached my resume PDF.`
+  const applyMailto = `mailto:${COMPANY.hrEmail}?subject=${encodeURIComponent(
+    `Enquiry [${role.jobId}] — ${role.title}`
   )}`;
 
   return (
     <div className="pb-20">
-      <section className="border-b border-[#E2DDD0] bg-[#163D32] py-14 text-[#FAF8F3] sm:py-18">
+      <section className="border-b border-[#D9DFDA] bg-[#103B32] py-14 text-[#FAF8F3] sm:py-18">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <Link
-            href="/careers/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#E5D4B3] hover:underline"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Careers
-          </Link>
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-[#C6A46C] px-3 py-1 text-xs font-semibold text-[#0F2B23]">
+          <Breadcrumbs
+            items={[
+              { label: "Careers", href: "/careers/" },
+              { label: role.title },
+            ]}
+          />
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-[#B89458] px-3 py-1 text-xs font-semibold text-[#0A2922]">
               {role.department}
             </span>
             <span className="rounded-full border border-[#FAF8F3]/30 px-3 py-1 text-xs">
               Job ID: {role.jobId}
             </span>
             <span className="rounded-full border border-[#FAF8F3]/30 px-3 py-1 text-xs">
-              Status: {role.status}
+              {role.confirmedOpen ? "Active Opening" : "Role Template (Not Currently Open)"}
             </span>
           </div>
           <h1 className="mt-4 font-serif text-3xl font-semibold sm:text-5xl">{role.title}</h1>
@@ -38,47 +37,61 @@ export function InternshipDetailPage({ role }: { role: JobRole }) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
-        <div className="grid gap-4 rounded-3xl border border-[#E2DDD0] bg-white/90 p-6 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+      <section className="mx-auto max-w-5xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
+        {!role.confirmedOpen && (
+          <div className="flex items-start gap-3 rounded-2xl border border-[#B89458]/60 bg-white p-5 text-sm text-[#4C5A54]">
+            <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#B89458]" aria-hidden="true" />
+            <p>
+              <strong className="text-[#103B32]">Recruitment Status:</strong> This specification is
+              published for university placement reference and is{" "}
+              <strong>not currently accepting applications</strong>. Confirmed dates, stipend, and
+              an external application link will be published here when a cohort opens.
+            </p>
+          </div>
+        )}
+
+        <div className="grid gap-4 rounded-3xl border border-[#D9DFDA] bg-white p-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="text-xs text-[#556058]">Duration</p>
-            <p className="mt-1 font-semibold text-[#163D32]">{role.duration}</p>
+            <p className="text-xs text-[#4C5A54]">Duration</p>
+            <p className="mt-1 font-semibold text-[#103B32]">{role.duration}</p>
           </div>
           <div>
-            <p className="text-xs text-[#556058]">Mode & Location</p>
-            <p className="mt-1 font-semibold text-[#163D32]">{role.mode}</p>
+            <p className="text-xs text-[#4C5A54]">Work Mode & Location</p>
+            <p className="mt-1 font-semibold text-[#103B32]">
+              {role.workMode} • {role.location}
+            </p>
           </div>
           <div>
-            <p className="text-xs text-[#556058]">Stipend</p>
-            <p className="mt-1 font-semibold text-[#163D32]">{role.stipend}</p>
+            <p className="text-xs text-[#4C5A54]">Stipend</p>
+            <p className="mt-1 font-semibold text-[#103B32]">{role.stipend}</p>
           </div>
           <div>
-            <p className="text-xs text-[#556058]">Working Hours</p>
-            <p className="mt-1 font-semibold text-[#163D32]">{role.workingHours}</p>
+            <p className="text-xs text-[#4C5A54]">Working Hours</p>
+            <p className="mt-1 font-semibold text-[#103B32]">{role.workingHours}</p>
           </div>
           <div className="sm:col-span-2">
-            <p className="text-xs text-[#556058]">Eligibility</p>
-            <p className="mt-1 font-medium text-[#202823]">{role.eligibility}</p>
+            <p className="text-xs text-[#4C5A54]">Eligibility</p>
+            <p className="mt-1 font-medium text-[#1D2925]">{role.eligibility}</p>
           </div>
           <div>
-            <p className="text-xs text-[#556058]">Application Deadline</p>
-            <p className="mt-1 font-medium text-[#202823]">{role.deadline}</p>
+            <p className="text-xs text-[#4C5A54]">Application Deadline</p>
+            <p className="mt-1 font-medium text-[#1D2925]">{role.deadline}</p>
           </div>
           <div>
-            <p className="text-xs text-[#556058]">Reporting / Mentorship</p>
-            <p className="mt-1 font-medium text-[#202823]">{role.mentorDepartment}</p>
+            <p className="text-xs text-[#4C5A54]">Mentorship Department</p>
+            <p className="mt-1 font-medium text-[#1D2925]">{role.mentorDepartment}</p>
           </div>
         </div>
 
         <div className="grid gap-8 md:grid-cols-2">
-          <div className="rounded-3xl border border-[#E2DDD0] bg-white/85 p-7">
-            <h2 className="font-serif text-2xl font-semibold text-[#163D32]">
-              Key Responsibilities
+          <div className="rounded-3xl border border-[#D9DFDA] bg-white p-7">
+            <h2 className="font-serif text-2xl font-semibold text-[#103B32]">
+              Responsibilities
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#556058]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#4C5A54]">
               {role.responsibilities.map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#163D32]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#103B32]" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -86,15 +99,15 @@ export function InternshipDetailPage({ role }: { role: JobRole }) {
           </div>
 
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#E2DDD0] bg-white/85 p-7">
-              <h2 className="font-serif text-2xl font-semibold text-[#163D32]">
+            <div className="rounded-3xl border border-[#D9DFDA] bg-white p-7">
+              <h2 className="font-serif text-2xl font-semibold text-[#103B32]">
                 Required Skills
               </h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {role.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-full border border-[#C6A46C]/50 bg-[#FAF8F3] px-3.5 py-1.5 text-xs font-medium text-[#163D32]"
+                    className="rounded-full border border-[#B89458]/50 bg-[#FAF8F3] px-3.5 py-1.5 text-xs font-medium text-[#103B32]"
                   >
                     {skill}
                   </span>
@@ -102,12 +115,12 @@ export function InternshipDetailPage({ role }: { role: JobRole }) {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-[#E2DDD0] bg-white/85 p-7">
-              <h2 className="font-serif text-2xl font-semibold text-[#163D32]">
-                Selection Process
+            <div className="rounded-3xl border border-[#D9DFDA] bg-white p-7">
+              <h2 className="font-serif text-2xl font-semibold text-[#103B32]">
+                Selection Procedure
               </h2>
-              <ol className="mt-3 list-decimal list-inside space-y-1.5 text-sm text-[#556058]">
-                {role.selectionProcess.map((step) => (
+              <ol className="mt-3 list-inside list-decimal space-y-1.5 text-sm text-[#4C5A54]">
+                {role.selectionProcedure.map((step) => (
                   <li key={step}>{step}</li>
                 ))}
               </ol>
@@ -115,32 +128,55 @@ export function InternshipDetailPage({ role }: { role: JobRole }) {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-[#C6A46C]/60 bg-[#FAF8F3] p-7">
+        <div className="rounded-3xl border border-[#B89458]/60 bg-white p-7">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
             <div>
-              <h2 className="font-serif text-2xl font-semibold text-[#163D32]">
-                How to Apply Safely
+              <h2 className="font-serif text-2xl font-semibold text-[#103B32]">
+                Application Channel
               </h2>
-              <p className="mt-1 max-w-xl text-sm text-[#556058]">
-                Submit your application via our official HR email or through your university
-                placement cell. No resumes or candidate data are stored on this static website.
+              <p className="mt-1 max-w-xl text-sm text-[#4C5A54]">
+                {role.confirmedOpen && role.externalApplicationUrl
+                  ? "Apply directly via our approved external application portal."
+                  : "No resumes or personal files are hosted on this website. Reach our HR desk for upcoming cohort timelines."}
               </p>
             </div>
-            <a
-              href={applyMailto}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#163D32] px-6 py-3 text-sm font-medium text-[#FAF8F3] hover:bg-[#0F2B23]"
-            >
-              <Mail className="h-4 w-4 text-[#C6A46C]" />
-              Apply via Official Email
-            </a>
+            {role.confirmedOpen && role.externalApplicationUrl ? (
+              <a
+                href={role.externalApplicationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#103B32] px-6 py-3 text-sm font-medium text-[#FAF8F3] hover:bg-[#0A2922]"
+              >
+                Apply Externally
+                <ExternalLink className="h-4 w-4 text-[#B89458]" aria-hidden="true" />
+              </a>
+            ) : (
+              <a
+                href={applyMailto}
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#103B32] px-6 py-3 text-sm font-medium text-[#FAF8F3] hover:bg-[#0A2922]"
+              >
+                <Mail className="h-4 w-4 text-[#B89458]" aria-hidden="true" />
+                Enquire via Official HR Email
+              </a>
+            )}
           </div>
-          <p className="mt-4 flex items-center gap-2 border-t border-[#E2DDD0] pt-4 text-xs text-[#556058]">
-            <ShieldAlert className="h-4 w-4 shrink-0 text-[#C6A46C]" />
+          <p className="mt-4 flex items-center gap-2 border-t border-[#D9DFDA] pt-4 text-xs text-[#4C5A54]">
+            <ShieldAlert className="h-4 w-4 shrink-0 text-[#B89458]" aria-hidden="true" />
             <span>
-              Zero-fee policy: {COMPANY.name} never charges any fee for internship applications or
-              interviews.
+              Zero-fee policy: {COMPANY.name} never charges candidates any application, interview,
+              or security deposit fees.
             </span>
           </p>
+        </div>
+
+        <div>
+          <Link
+            href="/careers/"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#103B32] hover:text-[#735624]"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to Careers
+          </Link>
         </div>
       </section>
     </div>

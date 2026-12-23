@@ -1,28 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { COMPANY } from "@/data/site";
+import { COMPANY, SITE_CONFIG } from "@/data/company";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Recruitment Policy & Fraud Awareness",
+  title: "Recruitment Fraud Awareness",
   description:
     "Official zero-fee recruitment policy and fraud awareness notice for candidates applying to RSP Wellness.",
+  alternates: {
+    canonical: `${SITE_CONFIG.siteUrl}/recruitment-policy/`,
+  },
 };
 
 export default function RecruitmentPolicyPage() {
   return (
     <article className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
+      <Breadcrumbs items={[{ label: "Recruitment Policy" }]} />
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
         Hiring Integrity
       </p>
-      <h1 className="mt-2 font-serif text-4xl font-semibold text-[#163D32]">
-        Recruitment Policy & Fraud Awareness
+      <h1 className="mt-2 font-serif text-4xl font-semibold text-[#103B32]">
+        Recruitment Fraud Awareness & Policy
       </h1>
-      <p className="mt-2 text-xs text-[#556058]">Effective Year: {COMPANY.founded}</p>
 
-      <div className="mt-8 space-y-6 text-sm leading-relaxed text-[#202823]/85">
-        <section className="rounded-2xl border border-[#C6A46C]/60 bg-[#FAF8F3] p-6">
-          <h2 className="font-serif text-xl font-semibold text-[#163D32]">
-            Zero-Fee Hiring Commitment
+      <div className="mt-8 space-y-6 text-sm leading-relaxed text-[#1D2925]/85">
+        <section className="rounded-2xl border border-[#B89458]/60 bg-white p-6">
+          <h2 className="font-serif text-xl font-semibold text-[#103B32]">
+            Zero-Fee Hiring Declaration
           </h2>
           <p className="mt-2">
             <strong>{COMPANY.name}</strong> does not charge candidates any application,
@@ -32,42 +36,40 @@ export default function RecruitmentPolicyPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-xl font-semibold text-[#163D32]">
+          <h2 className="font-serif text-xl font-semibold text-[#103B32]">
             1. Official Communication Channels
           </h2>
           <p className="mt-2">
-            Genuine interview invitations, offer letters, and campus placement coordination come
-            exclusively through our official email domain (
-            <a href={`mailto:${COMPANY.email}`} className="underline text-[#163D32]">
-              {COMPANY.email}
-            </a>
-            ) or verified university placement cells.
+            Genuine interview invitations and campus coordination originate through{" "}
+            <a href={`mailto:${COMPANY.hrEmail}`} className="underline text-[#103B32]">
+              {COMPANY.hrEmail}
+            </a>{" "}
+            or verified university placement cells.
           </p>
         </section>
 
         <section>
-          <h2 className="font-serif text-xl font-semibold text-[#163D32]">
-            2. Protecting Applicant Privacy
+          <h2 className="font-serif text-xl font-semibold text-[#103B32]">
+            2. Applicant Data Privacy
           </h2>
           <p className="mt-2">
-            This public static website does not host or expose applicant resumes or personal records.
-            Applications are collected strictly through designated external hiring channels or
-            official HR email review.
+            Resumes and personal records are never stored in this static website or public GitHub
+            repository. Active roles route exclusively to designated external application platforms.
           </p>
         </section>
 
         <section>
-          <h2 className="font-serif text-xl font-semibold text-[#163D32]">
-            3. Verify Suspicious Offers
+          <h2 className="font-serif text-xl font-semibold text-[#103B32]">
+            3. Report Suspicious Communications
           </h2>
           <p className="mt-2">
-            If you receive any suspicious message claiming to represent {COMPANY.name} or
-            requesting payment, do not share financial details. Forward the message immediately to{" "}
-            <a href={`mailto:${COMPANY.email}`} className="underline text-[#163D32]">
-              {COMPANY.email}
+            If you receive any message claiming to represent {COMPANY.name} and requesting money,
+            do not make any payment. Report it to{" "}
+            <a href={`mailto:${COMPANY.hrEmail}`} className="underline text-[#103B32]">
+              {COMPANY.hrEmail}
             </a>{" "}
             or review our{" "}
-            <Link href="/campus-hiring/" className="underline text-[#163D32]">
+            <Link href="/campus-hiring/" className="underline text-[#103B32]">
               Campus Recruitment page
             </Link>
             .

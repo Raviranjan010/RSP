@@ -1,33 +1,37 @@
 import Link from "next/link";
-import { COMPANY, SERVICES } from "@/data/site";
-import { Logo } from "./Logo";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { COMPANY } from "@/data/company";
+import { SERVICES } from "@/data/services";
+import { SOCIAL_LINKS } from "@/data/social";
+import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#E2DDD0] bg-[#163D32] text-[#FAF8F3]">
+    <footer className="border-t border-[#D9DFDA] bg-[#103B32] text-[#FAF8F3]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <Logo variant="light" showTagline />
-            <p className="text-sm leading-relaxed text-[#FAF8F3]/80">
-              {COMPANY.name} delivers calm, hygienic, and dependable massage and wellness
-              experiences across {COMPANY.headquarters}—both at your residence and at our
-              wellness centre.
+            <p className="text-sm leading-relaxed text-[#FAF8F3]/85">
+              {COMPANY.name} provides professional massage and wellness services across{" "}
+              {COMPANY.headquarters}, supporting both home visits and wellness centre
+              appointments.
             </p>
-            <div className="space-y-2 pt-1 text-xs text-[#E5D4B3]">
+            <div className="space-y-2 pt-1 text-xs text-[#E7D7BA]">
               <p className="flex items-center gap-2">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C6A46C]" />
-                <span>{COMPANY.address}</span>
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#B89458]" aria-hidden="true" />
+                <span>{COMPANY.streetAddress ?? `${COMPANY.headquarters} (Home & Centre)`}</span>
               </p>
+              {COMPANY.phone && (
+                <p className="flex items-center gap-2">
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#B89458]" aria-hidden="true" />
+                  <a href={`tel:${COMPANY.phone.replace(/\s+/g, "")}`} className="hover:underline">
+                    {COMPANY.phone}
+                  </a>
+                </p>
+              )}
               <p className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[#C6A46C]" />
-                <a href={`tel:${COMPANY.phone.replace(/\s+/g, "")}`} className="hover:underline">
-                  {COMPANY.phone}
-                </a>
-              </p>
-              <p className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-[#C6A46C]" />
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#B89458]" aria-hidden="true" />
                 <a href={`mailto:${COMPANY.email}`} className="hover:underline">
                   {COMPANY.email}
                 </a>
@@ -36,45 +40,45 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-serif text-base font-semibold text-[#E5D4B3]">Company</h3>
+            <h3 className="font-serif text-base font-semibold text-[#E7D7BA]">Company</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F3]/85">
               <li>
-                <Link href="/" className="hover:text-[#C6A46C]">
+                <Link href="/" className="hover:text-[#E7D7BA]">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about/" className="hover:text-[#C6A46C]">
+                <Link href="/about/" className="hover:text-[#E7D7BA]">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/team/" className="hover:text-[#C6A46C]">
+                <Link href="/team/" className="hover:text-[#E7D7BA]">
                   Our Team
                 </Link>
               </li>
               <li>
-                <Link href="/gallery/" className="hover:text-[#C6A46C]">
+                <Link href="/gallery/" className="hover:text-[#E7D7BA]">
                   Gallery
                 </Link>
               </li>
               <li>
-                <Link href="/life-at-rsp/" className="hover:text-[#C6A46C]">
+                <Link href="/life-at-rsp/" className="hover:text-[#E7D7BA]">
                   Life at RSP
                 </Link>
               </li>
               <li>
-                <Link href="/technology/" className="hover:text-[#C6A46C]">
+                <Link href="/technology/" className="hover:text-[#E7D7BA]">
                   Technology at RSP
                 </Link>
               </li>
               <li>
-                <Link href="/faq/" className="hover:text-[#C6A46C]">
+                <Link href="/faq/" className="hover:text-[#E7D7BA]">
                   FAQs
                 </Link>
               </li>
               <li>
-                <Link href="/contact/" className="hover:text-[#C6A46C]">
+                <Link href="/contact/" className="hover:text-[#E7D7BA]">
                   Contact Us
                 </Link>
               </li>
@@ -82,80 +86,84 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-serif text-base font-semibold text-[#E5D4B3]">Services</h3>
+            <h3 className="font-serif text-base font-semibold text-[#E7D7BA]">Services</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F3]/85">
               {SERVICES.map((service) => (
                 <li key={service.slug}>
-                  <Link href={`/services/#${service.slug}`} className="hover:text-[#C6A46C]">
+                  <Link href={`/services/${service.slug}/`} className="hover:text-[#E7D7BA]">
                     {service.name} ({service.duration})
                   </Link>
                 </li>
               ))}
-              <li className="pt-2 border-t border-[#FAF8F3]/15">
-                <Link href="/booking/" className="font-medium text-[#E5D4B3] hover:text-[#C6A46C]">
-                  Request Appointment
+              <li className="border-t border-[#FAF8F3]/15 pt-2">
+                <Link href="/contact/" className="font-medium text-[#E7D7BA] hover:underline">
+                  Enquire via Contact Us
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-serif text-base font-semibold text-[#E5D4B3]">
+            <h3 className="font-serif text-base font-semibold text-[#E7D7BA]">
               Careers & Governance
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F3]/85">
               <li>
-                <Link href="/careers/" className="hover:text-[#C6A46C]">
+                <Link href="/careers/" className="hover:text-[#E7D7BA]">
                   Careers & Internships
                 </Link>
               </li>
               <li>
-                <Link href="/campus-hiring/" className="hover:text-[#C6A46C]">
-                  Campus Hiring (TPOs)
+                <Link href="/campus-hiring/" className="hover:text-[#E7D7BA]">
+                  Campus Recruitment
                 </Link>
               </li>
-              <li>
-                <a
-                  href={COMPANY.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#C6A46C]"
-                >
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href={COMPANY.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#C6A46C]"
-                >
-                  Instagram
-                </a>
-              </li>
-              <li className="pt-2 border-t border-[#FAF8F3]/15">
-                <Link href="/privacy-policy/" className="hover:text-[#C6A46C]">
+              {SOCIAL_LINKS.linkedin && (
+                <li>
+                  <a
+                    href={SOCIAL_LINKS.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#E7D7BA]"
+                  >
+                    LinkedIn
+                  </a>
+                </li>
+              )}
+              {SOCIAL_LINKS.instagram && (
+                <li>
+                  <a
+                    href={SOCIAL_LINKS.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#E7D7BA]"
+                  >
+                    Instagram
+                  </a>
+                </li>
+              )}
+              <li className="border-t border-[#FAF8F3]/15 pt-2">
+                <Link href="/privacy-policy/" className="hover:text-[#E7D7BA]">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms-and-conditions/" className="hover:text-[#C6A46C]">
+                <Link href="/terms/" className="hover:text-[#E7D7BA]">
                   Terms & Conditions
                 </Link>
               </li>
               <li>
-                <Link href="/cancellation-policy/" className="hover:text-[#C6A46C]">
+                <Link href="/cancellation-policy/" className="hover:text-[#E7D7BA]">
                   Cancellation Policy
                 </Link>
               </li>
               <li>
-                <Link href="/recruitment-policy/" className="hover:text-[#C6A46C]">
-                  Recruitment Policy
+                <Link href="/recruitment-policy/" className="hover:text-[#E7D7BA]">
+                  Recruitment Fraud Awareness
                 </Link>
               </li>
               <li>
-                <Link href="/security/" className="hover:text-[#C6A46C]">
+                <Link href="/security/" className="hover:text-[#E7D7BA]">
                   Security Contact
                 </Link>
               </li>
@@ -163,9 +171,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#FAF8F3]/15 pt-6 text-xs text-[#FAF8F3]/70 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#FAF8F3]/15 pt-6 text-xs text-[#FAF8F3]/75 sm:flex-row">
           <p>© {COMPANY.founded} {COMPANY.name}. All rights reserved.</p>
-          <p>{COMPANY.tagline} • {COMPANY.headquarters}</p>
+          <p>
+            {COMPANY.tagline} • {COMPANY.headquarters}
+          </p>
         </div>
       </div>
     </footer>

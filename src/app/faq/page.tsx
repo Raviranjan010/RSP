@@ -1,27 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/data/company";
 import { FaqClient } from "@/components/FaqClient";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "FAQs",
   description:
-    "Frequently asked questions about RSP Wellness bookings, home services, hygiene standards, pricing, corporate wellness, and student internships.",
+    "Frequently asked questions about RSP Wellness services, appointment requests, privacy, pricing, and recruitment.",
+  alternates: {
+    canonical: `${SITE_CONFIG.siteUrl}/faq/`,
+  },
 };
 
 export default function FaqPage() {
   return (
     <div className="pb-20">
-      <section className="border-b border-[#E2DDD0] bg-[#163D32] py-16 text-[#FAF8F3] sm:py-20">
+      <section className="border-b border-[#D9DFDA] bg-[#103B32] py-16 text-[#FAF8F3] sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
+          <Breadcrumbs items={[{ label: "FAQs" }]} />
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E7D7BA]">
             Frequently Asked Questions
           </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold sm:text-5xl">
-            Clear Answers Before You Book
+          <h1 className="mt-2 max-w-3xl font-serif text-4xl font-semibold sm:text-5xl">
+            Clear Answers Before You Reach Out
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#FAF8F3]/85 sm:text-base">
-            Everything you need to know about our Delhi NCR appointments, hygiene protocols,
-            pricing, and career opportunities.
+            Answers covering services, appointment requests, privacy, and recruitment policies.
           </p>
         </div>
       </section>
@@ -29,25 +34,25 @@ export default function FaqPage() {
       <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
         <FaqClient />
 
-        <div className="mt-12 rounded-3xl border border-[#E2DDD0] bg-[#F2EFE7]/75 p-7 text-center">
-          <h2 className="font-serif text-2xl font-semibold text-[#163D32]">
+        <div className="mt-12 rounded-3xl border border-[#D9DFDA] bg-[#DCE7DF]/40 p-7 text-center">
+          <h2 className="font-serif text-2xl font-semibold text-[#103B32]">
             Still Have a Question?
           </h2>
-          <p className="mt-2 text-sm text-[#556058]">
-            Our coordination desk in Delhi NCR is happy to assist you directly.
+          <p className="mt-2 text-sm text-[#4C5A54]">
+            Our coordination desk is glad to assist you directly.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Link
               href="/contact/"
-              className="rounded-full bg-[#163D32] px-6 py-2.5 text-sm font-medium text-[#FAF8F3] hover:bg-[#0F2B23]"
+              className="rounded-full bg-[#103B32] px-6 py-2.5 text-sm font-medium text-[#FAF8F3] hover:bg-[#0A2922]"
             >
               Contact Us
             </Link>
             <Link
-              href="/booking/"
-              className="rounded-full border border-[#163D32] px-6 py-2.5 text-sm font-medium text-[#163D32] hover:bg-[#163D32]/5"
+              href="/services/"
+              className="rounded-full border border-[#103B32] px-6 py-2.5 text-sm font-medium text-[#103B32] hover:bg-[#DCE7DF]/50"
             >
-              Book Appointment
+              Explore Services
             </Link>
           </div>
         </div>

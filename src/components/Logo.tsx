@@ -6,12 +6,12 @@ interface LogoProps {
 }
 
 export function Logo({ variant = "dark", showTagline = false }: LogoProps) {
-  const titleColor = variant === "light" ? "text-[#FAF8F3]" : "text-[#163D32]";
-  const subColor = variant === "light" ? "text-[#E5D4B3]" : "text-[#556058]";
+  const titleColor = variant === "light" ? "text-[#FAF8F3]" : "text-[#103B32]";
+  const subColor = variant === "light" ? "text-[#E7D7BA]" : "text-[#4C5A54]";
 
   return (
     <Link href="/" className="inline-flex items-center gap-3 group">
-      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A46C]/60 bg-[#163D32] text-[#C6A46C] shadow-xs transition-transform duration-300 group-hover:scale-105">
+      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B89458]/70 bg-[#103B32] text-[#B89458] shadow-xs transition-transform duration-300 group-hover:scale-105">
         <svg
           width="22"
           height="22"
@@ -22,7 +22,7 @@ export function Logo({ variant = "dark", showTagline = false }: LogoProps) {
         >
           <path
             d="M12 3C8.5 6.8 6.5 10.6 6.5 14C6.5 17.5 9 20.5 12 20.5C15 20.5 17.5 17.5 17.5 14C17.5 10.6 15.5 6.8 12 3Z"
-            stroke="#C6A46C"
+            stroke="#B89458"
             strokeWidth="1.5"
             strokeLinejoin="round"
           />
