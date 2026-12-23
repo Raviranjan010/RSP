@@ -55,14 +55,17 @@ export function HomeClient() {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-[#103B32] text-[#FAF8F3]">
         <div className="absolute inset-0">
-          <img
-            src="/images/hero/sanctuary.webp"
-            alt="Calm wellness sanctuary aesthetic representing RSP Wellness"
-            width={1600}
-            height={900}
-            fetchPriority="high"
-            className="h-full w-full object-cover opacity-45"
-          />
+          <picture>
+            <source media="(max-width: 767px)" srcSet="/images/hero/sanctuary-mobile.webp" />
+            <img
+              src="/images/hero/sanctuary.webp"
+              alt="Calm wellness sanctuary aesthetic representing RSP Wellness"
+              width={1600}
+              height={900}
+              fetchPriority="high"
+              className="h-full w-full object-cover opacity-45"
+            />
+          </picture>
           <div className="absolute inset-0 bg-linear-to-r from-[#0A2922]/94 via-[#103B32]/82 to-[#103B32]/50" />
         </div>
 
