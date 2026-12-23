@@ -1,54 +1,65 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Compass, HeartHandshake, Laptop, Sparkles } from "lucide-react";
-import { COMPANY } from "@/data/site";
+import { COMPANY, SITE_CONFIG } from "@/data/company";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Life at RSP",
   description:
-    "Discover the workplace culture, hygiene discipline, mentorship, and hybrid collaboration behind RSP Wellness in Delhi NCR.",
+    "Discover the workplace values, collaboration, and mentorship culture at RSP Wellness.",
+  alternates: {
+    canonical: `${SITE_CONFIG.siteUrl}/life-at-rsp/`,
+  },
 };
 
 export default function LifeAtRspPage() {
   return (
     <div className="pb-20">
-      <section className="border-b border-[#E2DDD0] bg-[#163D32] py-16 text-[#FAF8F3] sm:py-20">
+      <section className="border-b border-[#D9DFDA] bg-[#103B32] py-16 text-[#FAF8F3] sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
-            Life at RSP Wellness
+          <Breadcrumbs items={[{ label: "Life at RSP" }]} />
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E7D7BA]">
+            Life at {COMPANY.name}
           </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold sm:text-5xl">
+          <h1 className="mt-2 max-w-3xl font-serif text-4xl font-semibold sm:text-5xl">
             Calm Hospitality Meets Disciplined Execution
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#FAF8F3]/85 sm:text-base">
-            Inside our {COMPANY.teamSizeLabel} team in {COMPANY.headquarters}, wellness specialists,
-            operations coordinators, and student builders work side by side.
+            Inside our {COMPANY.teamSizeLabel} team in {COMPANY.headquarters}, wellness operations,
+            customer support, and technology collaborate closely.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-12">
+      <section className="mx-auto max-w-7xl space-y-12 px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div className="space-y-4 text-sm leading-relaxed text-[#202823]/85 sm:text-base">
-            <h2 className="font-serif text-3xl font-semibold text-[#163D32]">
-              How We Work Together
+          <div className="space-y-4 text-sm leading-relaxed text-[#1D2925]/85 sm:text-base">
+            <h2 className="font-serif text-3xl font-semibold text-[#103B32]">
+              How Our Team Collaborates
             </h2>
             <p>
-              Whether preparing a private therapy suite in Connaught Place, coordinating a punctual
-              home visit in Gurugram, or shipping a faster static web page, our culture values
-              clarity, mutual respect, and quiet craftsmanship.
+              Whether coordinating client appointments across {COMPANY.headquarters} or refining our
+              static web platform and reporting workflows, our culture prioritizes clarity, mutual
+              respect, and dependable execution.
             </p>
             <p>
-              We do not believe in chaotic crunch or inflated titles. Everyone has clear ownership,
-              direct access to founders and leads, and practical weekly feedback.
+              Team members and interns receive structured mentorship, clear expectations, and direct
+              feedback from operational and technical leads.
             </p>
           </div>
-          <div className="overflow-hidden rounded-3xl border border-[#E2DDD0] bg-[#F2EFE7]">
+          <div className="overflow-hidden rounded-3xl border border-[#D9DFDA] bg-white">
             <img
-              src="/images/team-rsp.jpg"
-              alt="RSP Wellness team members at our Delhi NCR centre"
-              className="aspect-16/10 w-full object-cover"
+              src="/images/services/corporate-wellness.webp"
+              alt="Illustrative calm workplace lounge aesthetic"
+              width={960}
+              height={720}
+              loading="lazy"
+              className="aspect-4/3 w-full object-cover"
             />
+            <p className="px-5 py-3 text-xs text-[#4C5A54]">
+              Illustrative workspace aesthetic.
+            </p>
           </div>
         </div>
 
@@ -56,22 +67,22 @@ export default function LifeAtRspPage() {
           {[
             {
               title: "Respectful Workplace",
-              body: "Clear dignity, safety, and conduct standards for every therapist, coordinator, and intern.",
+              body: "Clear dignity, safety, and professional conduct standards across every role.",
               icon: HeartHandshake,
             },
             {
-              title: "Hybrid Collaboration",
-              body: "Centre operations alongside flexible hybrid sprints for engineering and analytics interns.",
+              title: "Practical Engineering",
+              body: "Building clean, low-footprint digital tooling that directly helps service teams.",
               icon: Laptop,
             },
             {
               title: "Structured Mentorship",
-              body: "Defined 3-month goals, code/analysis reviews, and real operational problems.",
+              body: "Defined goals, weekly reviews, and thoughtful technical or analytical guidance.",
               icon: Compass,
             },
             {
-              title: "Quality Over Noise",
-              body: "Thoughtful attention to hygiene details, typography, and calm client experiences.",
+              title: "Attention to Detail",
+              body: "Consistent care in hygiene preparation, typography, and client communication.",
               icon: Sparkles,
             },
           ].map((item) => {
@@ -79,15 +90,15 @@ export default function LifeAtRspPage() {
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-[#E2DDD0] bg-white/85 p-6"
+                className="rounded-2xl border border-[#D9DFDA] bg-white p-6"
               >
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#163D32] text-[#C6A46C]">
-                  <Icon className="h-5 w-5" />
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#103B32] text-[#B89458]">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 font-serif text-lg font-semibold text-[#163D32]">
+                <h3 className="mt-4 font-serif text-lg font-semibold text-[#103B32]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm text-[#556058]">{item.body}</p>
+                <p className="mt-2 text-sm text-[#4C5A54]">{item.body}</p>
               </div>
             );
           })}
@@ -96,16 +107,16 @@ export default function LifeAtRspPage() {
         <div className="flex flex-wrap gap-4">
           <Link
             href="/careers/"
-            className="inline-flex items-center gap-2 rounded-full bg-[#163D32] px-6 py-3 text-sm font-medium text-[#FAF8F3] hover:bg-[#0F2B23]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#103B32] px-6 py-3 text-sm font-medium text-[#FAF8F3] hover:bg-[#0A2922]"
           >
-            Explore Careers & Internships
-            <ArrowRight className="h-4 w-4" />
+            Explore Careers
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             href="/team/"
-            className="rounded-full border border-[#163D32] px-6 py-3 text-sm font-medium text-[#163D32] hover:bg-[#163D32]/5"
+            className="rounded-full border border-[#103B32] px-6 py-3 text-sm font-medium text-[#103B32] hover:bg-[#DCE7DF]/40"
           >
-            Meet the Team
+            Team Overview
           </Link>
         </div>
       </section>

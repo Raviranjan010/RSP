@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --rsp-forest: #163D32;
-  --rsp-forest-dark: #0F2B23;
-  --rsp-gold: #C6A46C;
-  --rsp-gold-soft: #E5D4B3;
+  --rsp-forest: #103B32;
+  --rsp-forest-dark: #0A2922;
+  --rsp-gold: #B89458;
+  --rsp-gold-soft: #E7D7BA;
   --rsp-ivory: #FAF8F3;
-  --rsp-ivory-alt: #F2EFE7;
-  --rsp-charcoal: #202823;
-  --rsp-muted: #556058;
-  --rsp-border: #E2DDD0;
+  --rsp-sage: #DCE7DF;
+  --rsp-charcoal: #1D2925;
+  --rsp-muted: #4C5A54;
+  --rsp-border: #D9DFDA;
   --font-playfair: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-inter: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -20,7 +20,7 @@
   --color-gold: var(--rsp-gold);
   --color-gold-soft: var(--rsp-gold-soft);
   --color-ivory: var(--rsp-ivory);
-  --color-ivory-alt: var(--rsp-ivory-alt);
+  --color-sage: var(--rsp-sage);
   --color-charcoal: var(--rsp-charcoal);
   --color-muted: var(--rsp-muted);
   --color-border: var(--rsp-border);
@@ -45,7 +45,23 @@ h1, h2, h3, h4, .font-display {
   letter-spacing: -0.015em;
 }
 
+:focus-visible {
+  outline: 2px solid #B89458;
+  outline-offset: 3px;
+}
+
 ::selection {
-  background-color: #163D32;
+  background-color: #103B32;
   color: #FAF8F3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

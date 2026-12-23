@@ -1,37 +1,41 @@
-# RSP Wellness — Static Company Website
+# RSP Wellness — Static Website
 
-Official static website for **RSP Wellness** (*Professional Care. Personal Wellness.*), serving individuals, working professionals, and corporate clients across **Delhi NCR** through both home services and our physical wellness centre.
+Official static website for **RSP Wellness** (*Professional Care. Personal Wellness.*), serving individuals, working professionals, and corporate clients in **Delhi NCR**.
 
 ## Architecture
 
-- **Framework**: Next.js (Static Export — `output: "export"`)
-- **Language**: TypeScript
+- **Framework**: Next.js 16 (Static HTML Export — `output: "export"`, `trailingSlash: true`)
+- **Language**: TypeScript (strict mode)
 - **Styling**: Tailwind CSS
-- **Animation**: Motion (`motion/react`)
+- **Animation**: Motion (`motion/react`, `reducedMotion="user"`)
 - **Icons**: Lucide React
-- **Hosting Target**: Cloudflare Pages (`out/` build output)
-- **Backend / Database**: None (100% static frontend; appointment requests and enquiries route via Business WhatsApp and official email)
+- **Fonts**: Self-hosted `@fontsource/playfair-display` and `@fontsource/inter`
+- **Hosting Target**: Cloudflare Pages (`out/` static directory)
+- **Backend / Database**: None (zero runtime server, zero database, zero client-side secret storage)
 
-## Local Development
+## Project Structure
+
+- `src/app/` — App Router static pages, dynamic `generateStaticParams` routes (`/services/[slug]/`, `/careers/[slug]/`), `manifest.ts`, `robots.ts`, `sitemap.ts`, and `not-found.tsx`
+- `src/components/` — Reusable UI, navigation, breadcrumbs, and interactive static client components
+- `src/data/` — Modular TypeScript content files (`company.ts`, `services.ts`, `team.ts`, `careers.ts`, `gallery.ts`, `faq.ts`, `social.ts`)
+- `public/` — WebP images, social preview image, and Cloudflare Pages `_headers`
+
+## Local Development & Verification
 
 ```bash
-npm install
-npm run dev
-```
-
-Open `http://localhost:3000`.
-
-## Static Production Build
-
-```bash
+npm ci
+npx next typegen
+npx tsc --noEmit
 npm run lint
 npm run build
 ```
 
-This generates the static site in `out/`.
+Production static output is emitted to `out/`.
 
-## Cloudflare Pages Deployment
+## Documentation
 
-- **Build command**: `npm run build`
-- **Build output directory**: `out`
-- **Security headers**: Configured in `public/_headers`
+- [DEPLOYMENT.md](./DEPLOYMENT.md) — Cloudflare Pages Git setup, DNS, HTTPS, and Google Search Console
+- [SECURITY.md](./SECURITY.md) — Static security architecture and vulnerability reporting
+- [CONTENT_UPDATE_GUIDE.md](./CONTENT_UPDATE_GUIDE.md) — How to update company info, services, team, and openings
+- [OWNER_INFORMATION_REQUIRED.md](./OWNER_INFORMATION_REQUIRED.md) — Pending owner details to confirm before public launch
+- [PRE_LAUNCH_CHECKLIST.md](./PRE_LAUNCH_CHECKLIST.md) — Final verification steps before going live
