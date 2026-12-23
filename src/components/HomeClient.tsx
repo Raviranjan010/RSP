@@ -53,7 +53,7 @@ export function HomeClient() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative flex min-h-[640px] items-center overflow-hidden bg-[#103B32] text-[#FAF8F3] sm:min-h-[680px]">
+      <section className="relative overflow-hidden bg-[#103B32] text-[#FAF8F3]">
         <div className="absolute inset-0">
           <img
             src="/images/hero/sanctuary.webp"
