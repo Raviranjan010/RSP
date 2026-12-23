@@ -150,21 +150,21 @@ export default async function ServiceDetailPage({
             </div>
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                href={`/booking/?service=${service.slug}`}
-                className="rounded-full bg-[#103B32] px-6 py-3 text-sm font-medium text-[#FAF8F3] hover:bg-[#0A2922]"
-              >
-                Request Appointment
-              </Link>
               <a
                 href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(
-                  `Enquiry — ${service.name}`
+                  `Service Enquiry — ${service.name}`
                 )}`}
-                className="inline-flex items-center gap-2 rounded-full border border-[#103B32] px-5 py-3 text-sm font-medium text-[#103B32] hover:bg-[#DCE7DF]/40"
+                className="inline-flex items-center gap-2 rounded-full bg-[#103B32] px-6 py-3 text-sm font-medium text-[#FAF8F3] hover:bg-[#0A2922]"
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                Email Desk
+                <Mail className="h-4 w-4 text-[#B89458]" aria-hidden="true" />
+                Enquire via Email
               </a>
+              <Link
+                href="/contact/"
+                className="rounded-full border border-[#103B32] px-5 py-3 text-sm font-medium text-[#103B32] hover:bg-[#DCE7DF]/40"
+              >
+                Contact Us
+              </Link>
             </div>
           </div>
         </div>

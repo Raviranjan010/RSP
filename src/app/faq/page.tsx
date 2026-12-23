@@ -49,10 +49,10 @@ export default function FaqPage() {
               Contact Us
             </Link>
             <Link
-              href="/booking/"
+              href="/services/"
               className="rounded-full border border-[#103B32] px-6 py-2.5 text-sm font-medium text-[#103B32] hover:bg-[#DCE7DF]/50"
             >
-              Request Appointment
+              Explore Services
             </Link>
           </div>
         </div>

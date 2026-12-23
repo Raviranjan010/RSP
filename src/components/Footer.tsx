@@ -96,8 +96,8 @@ export function Footer() {
                 </li>
               ))}
               <li className="border-t border-[#FAF8F3]/15 pt-2">
-                <Link href="/booking/" className="font-medium text-[#E7D7BA] hover:underline">
-                  Request Appointment
+                <Link href="/contact/" className="font-medium text-[#E7D7BA] hover:underline">
+                  Enquire via Contact Us
                 </Link>
               </li>
             </ul>

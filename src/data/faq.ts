@@ -13,9 +13,9 @@ export const FAQS: FaqItem[] = [
   },
   {
     category: "Appointments",
-    question: "How do I request an appointment?",
+    question: "How do I enquire about an appointment?",
     answer:
-      "Select your preferred service on the Services or Request Appointment page, prepare your details, and send your request via our official email (or WhatsApp once configured) so our coordination desk confirms availability.",
+      "Explore our Services page to pick a suitable treatment, then contact our team via official email (contact@rspwellness.in) with your preferred date, service, and Delhi NCR area so our desk can confirm availability.",
   },
   {
     category: "Hygiene & Privacy",

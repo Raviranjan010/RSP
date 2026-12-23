@@ -173,15 +173,15 @@ export const HOW_IT_WORKS = [
   },
   {
     step: "02",
-    title: "Request Appointment",
+    title: "Contact RSP",
     description:
-      "Prepare an appointment request for your preferred service, date, and delivery mode.",
+      "Reach our team via official email or configured messaging with your preferred date and service.",
   },
   {
     step: "03",
-    title: "Confirm with Our Desk",
+    title: "Confirm Availability",
     description:
-      "Send your request to our official contact channel so our team confirms availability.",
+      "Our coordination desk confirms specialist and slot availability directly with you.",
   },
   {
     step: "04",

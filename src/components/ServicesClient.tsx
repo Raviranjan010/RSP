@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Check, Clock, MapPin } from "lucide-react";
+import { COMPANY } from "@/data/company";
 import { SERVICES } from "@/data/services";
 
 const FILTERS = ["All", "Home Service", "Wellness Centre", "Corporate On-Site"] as const;
@@ -94,12 +95,14 @@ export function ServicesClient() {
                 >
                   View Details
                 </Link>
-                <Link
-                  href={`/booking/?service=${service.slug}`}
+                <a
+                  href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(
+                    `Service Enquiry — ${service.name}`
+                  )}`}
                   className="flex-1 rounded-full bg-[#103B32] px-4 py-2.5 text-center text-xs font-semibold text-[#FAF8F3] hover:bg-[#0A2922]"
                 >
-                  Request Slot
-                </Link>
+                  Enquire
+                </a>
               </div>
             </div>
           </article>

@@ -29,7 +29,6 @@ import { TEAM_DEPARTMENTS, TEAM_MEMBERS } from "@/data/team";
 import { GALLERY_ITEMS } from "@/data/gallery";
 import { FAQS } from "@/data/faq";
 import { Reveal } from "./Reveal";
-import { ContactFormCard } from "./ContactFormCard";
 
 const BENEFIT_ICONS = {
   ShieldCheck,
@@ -240,12 +239,14 @@ export function HomeClient() {
                       >
                         View Details
                       </Link>
-                      <Link
-                        href={`/booking/?service=${service.slug}`}
+                      <a
+                        href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(
+                          `Service Enquiry — ${service.name}`
+                        )}`}
                         className="flex-1 rounded-full bg-[#103B32] px-4 py-2.5 text-center text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#0A2922]"
                       >
-                        Request Slot
-                      </Link>
+                        Enquire
+                      </a>
                     </div>
                   </div>
                 </article>
@@ -597,23 +598,78 @@ export function HomeClient() {
                   Message on WhatsApp
                 </a>
               )}
-              <Link
-                href="/booking/"
+              <a
+                href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(
+                  `Enquiry — ${COMPANY.name}`
+                )}`}
                 className="inline-flex items-center gap-2 rounded-full bg-[#103B32] px-6 py-3 text-sm font-medium text-[#FAF8F3] hover:bg-[#0A2922]"
               >
-                Request Appointment
-              </Link>
+                <Mail className="h-4 w-4 text-[#B89458]" aria-hidden="true" />
+                Email Our Team
+              </a>
               <Link
                 href="/contact/"
                 className="inline-flex items-center gap-2 rounded-full border border-[#103B32]/35 px-5 py-3 text-sm font-medium text-[#103B32] hover:bg-[#DCE7DF]/40"
               >
-                Full Contact Page
+                Full Contact Details
               </Link>
             </div>
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-7">
-            <ContactFormCard />
+            <div className="flex h-full flex-col justify-between rounded-3xl border border-[#D9DFDA] bg-white p-6 shadow-xs sm:p-8">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#735624]">
+                  Direct Communication
+                </p>
+                <h3 className="mt-2 font-serif text-2xl font-semibold text-[#103B32]">
+                  Appointments, Corporate Wellness & Campus Enquiries
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#4C5A54]">
+                  To protect client privacy and keep this site lightweight and static, all
+                  enquiries are handled directly by our coordination team via official email
+                  {whatsappDirectUrl ? " or business WhatsApp" : ""}.
+                </p>
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-[#D9DFDA] bg-[#FAF8F3] p-4">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#735624]">
+                      For Customers & Corporates
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#4C5A54]">
+                      Share your preferred service, home or centre preference, and neighbourhood in{" "}
+                      {COMPANY.headquarters}.
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-[#D9DFDA] bg-[#FAF8F3] p-4">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#735624]">
+                      For Placement Officers
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#4C5A54]">
+                      Visit our{" "}
+                      <Link href="/campus-hiring/" className="font-semibold text-[#103B32] underline">
+                        Campus Recruitment
+                      </Link>{" "}
+                      and{" "}
+                      <Link href="/technology/" className="font-semibold text-[#103B32] underline">
+                        Technology
+                      </Link>{" "}
+                      pages for internship details.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-6 border-t border-[#D9DFDA] pt-5">
+                <a
+                  href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(
+                    `Wellness Enquiry — ${COMPANY.name}`
+                  )}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#103B32] px-6 py-3 text-sm font-medium text-[#FAF8F3] hover:bg-[#0A2922]"
+                >
+                  <Mail className="h-4 w-4 text-[#B89458]" aria-hidden="true" />
+                  Contact {COMPANY.email}
+                </a>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>

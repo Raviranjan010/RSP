@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/",
     "/team/",
     "/gallery/",
-    "/booking/",
     "/careers/",
     "/campus-hiring/",
     "/life-at-rsp/",
