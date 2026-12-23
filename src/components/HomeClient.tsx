@@ -6,6 +6,7 @@ import {
   ArrowRight,
   BadgeIndianRupee,
   CalendarCheck,
+  ChevronDown,
   Clock,
   Headphones,
   Linkedin,
@@ -20,6 +21,8 @@ import {
 } from "lucide-react";
 import {
   COMPANY,
+  COMPANY_HIGHLIGHTS,
+  FAQS,
   GALLERY_ITEMS,
   HOW_IT_WORKS,
   SERVICES,
@@ -43,14 +46,15 @@ const BENEFIT_ICONS = {
 
 export function HomeClient() {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const whatsappDirectUrl = `https://wa.me/${COMPANY.whatsappNumber}?text=${encodeURIComponent(
-    `Hello ${COMPANY.name}, I would like to book a session in ${COMPANY.headquarters}.`
+    `Hello ${COMPANY.name}, I would like to request an appointment in ${COMPANY.headquarters}.`
   )}`;
 
   return (
     <>
-      {/* 2. Hero Section */}
+      {/* Hero Section */}
       <section className="relative overflow-hidden bg-[#163D32] text-[#FAF8F3]">
         <div className="absolute inset-0">
           <img
@@ -64,21 +68,22 @@ export function HomeClient() {
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36">
           <Reveal className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#C6A46C]/50 bg-[#0F2B23]/60 px-4 py-1.5 text-xs font-medium tracking-wide text-[#E5D4B3]">
-              {COMPANY.headquarters} • Home Services & Wellness Centre
+              {COMPANY.tagline} • {COMPANY.headquarters}
             </span>
             <h1 className="mt-6 font-serif text-4xl font-semibold leading-tight tracking-tight text-[#FAF8F3] sm:text-5xl lg:text-6xl">
               Discover a Better Way to Relax.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#FAF8F3]/85 sm:text-lg">
               Experience professional wellness services designed around your comfort,
-              convenience and everyday well-being.
+              convenience and everyday well-being across home visits and our {COMPANY.headquarters}{" "}
+              wellness centre.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/booking/"
                 className="inline-flex items-center gap-2 rounded-full bg-[#C6A46C] px-7 py-3.5 text-sm font-semibold text-[#0F2B23] shadow-md transition-all hover:bg-[#E5D4B3]"
               >
-                Book an Appointment
+                Request Appointment
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
@@ -92,7 +97,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 3. About RSP */}
+      {/* About RSP + Factual Company Highlights */}
       <section id="about" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
@@ -100,55 +105,34 @@ export function HomeClient() {
               About RSP Wellness
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-[#163D32] sm:text-4xl">
-              Thoughtful, Hygienic Care Built for Everyday Life in {COMPANY.headquarters}
+              Accessible, Hygienic Wellness Care in {COMPANY.headquarters}
             </h2>
             <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#202823]/85 sm:text-base">
               <p>
-                Founded in {COMPANY.founded}, <strong>{COMPANY.name}</strong> is a dedicated
-                massage and wellness provider serving individuals, working professionals, and
-                corporate teams across {COMPANY.headquarters}.
+                <strong>{COMPANY.name}</strong> is an emerging massage and wellness service
+                organization focused on making dependable, hygienic care accessible for individuals,
+                working professionals, and corporate teams across {COMPANY.headquarters}.
               </p>
               <p>
-                We started RSP Wellness with a clear objective: make restorative therapy
-                dependable, calm, and transparent—whether you prefer the quiet atmosphere of our
-                Connaught Place centre or the convenience of an unhurried home visit across South
-                Delhi, Central Delhi, Gurugram, and Noida.
-              </p>
-              <p>
-                Behind every session is a close-knit team of{" "}
-                <strong>{COMPANY.teamSizeLabel}</strong> spanning certified wellness therapists,
-                hygiene leads, operations coordinators, and digital product builders.
+                Our team brings together certified wellness therapists, client operations, customer
+                support, and software engineering to deliver calm experiences—whether at your
+                residence or inside our Connaught Place centre.
               </p>
             </div>
 
-            <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-[#E2DDD0] bg-[#F2EFE7]/70 p-4">
-                <p className="text-xs text-[#556058]">Founded</p>
-                <p className="mt-1 font-serif text-xl font-semibold text-[#163D32]">
-                  {COMPANY.founded}
-                </p>
-              </div>
-              <div className="rounded-2xl border border-[#E2DDD0] bg-[#F2EFE7]/70 p-4">
-                <p className="text-xs text-[#556058]">Team Size</p>
-                <p className="mt-1 font-serif text-xl font-semibold text-[#163D32]">
-                  {COMPANY.teamSizeLabel}
-                </p>
-              </div>
-              <div className="col-span-2 rounded-2xl border border-[#E2DDD0] bg-[#F2EFE7]/70 p-4 sm:col-span-1">
-                <p className="text-xs text-[#556058]">Service Model</p>
-                <p className="mt-1 font-serif text-base font-semibold text-[#163D32]">
-                  Home & Centre
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-7">
+            <div className="mt-7 flex flex-wrap gap-4">
               <Link
                 href="/about/"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#163D32] hover:text-[#C6A46C]"
               >
                 Read our full story & values
                 <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/campus-hiring/"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#556058] hover:text-[#163D32]"
+              >
+                Placement Cell Info
               </Link>
             </div>
           </Reveal>
@@ -163,16 +147,33 @@ export function HomeClient() {
               <div className="flex items-center justify-between px-6 py-4 text-xs text-[#556058]">
                 <span className="inline-flex items-center gap-2 font-medium text-[#163D32]">
                   <Users className="h-4 w-4 text-[#C6A46C]" />
-                  RSP Wellness Team — {COMPANY.headquarters}
+                  {COMPANY.teamSizeLabel} • {COMPANY.headquarters}
                 </span>
-                <span>{COMPANY.tagline}</span>
+                <span>{COMPANY.businessModel}</span>
               </div>
             </div>
           </Reveal>
         </div>
+
+        {/* Factual Highlights */}
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {COMPANY_HIGHLIGHTS.map((item) => (
+            <div
+              key={item.label}
+              className="rounded-2xl border border-[#E2DDD0] bg-white/80 p-4"
+            >
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#556058]">
+                {item.label}
+              </p>
+              <p className="mt-1 font-serif text-base font-semibold text-[#163D32]">
+                {item.value}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
 
-      {/* 4. Our Services */}
+      {/* Our Services */}
       <section id="services" className="border-y border-[#E2DDD0] bg-[#F2EFE7]/55 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -184,8 +185,8 @@ export function HomeClient() {
                 Curated Wellness Therapies
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-[#556058]">
-                Every service is delivered exclusively by trained RSP Wellness specialists at your
-                residence or at our Delhi NCR wellness centre.
+                Delivered exclusively by trained RSP Wellness specialists across home visits, our
+                centre, and corporate wellness sessions.
               </p>
             </div>
             <Link
@@ -219,12 +220,12 @@ export function HomeClient() {
                     </div>
                     <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#C6A46C]">
                       <Clock className="h-3.5 w-3.5" />
-                      {service.duration}
+                      {service.duration} • {service.deliveryModes.join(" / ")}
                     </p>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-[#556058]">
                       {service.shortDescription}
                     </p>
-                    <div className="mt-6 flex items-center gap-3 pt-4 border-t border-[#E2DDD0]/80">
+                    <div className="mt-6 flex items-center gap-3 border-t border-[#E2DDD0]/80 pt-4">
                       <button
                         type="button"
                         onClick={() => setSelectedService(service)}
@@ -236,7 +237,7 @@ export function HomeClient() {
                         href={`/booking/?service=${service.slug}`}
                         className="flex-1 rounded-full bg-[#163D32] px-4 py-2.5 text-center text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#0F2B23]"
                       >
-                        Book Now
+                        Request Slot
                       </Link>
                     </div>
                   </div>
@@ -247,14 +248,14 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 5. Why choose RSP? */}
+      {/* Why choose RSP? */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
             Why Choose RSP?
           </p>
           <h2 className="mt-2 font-serif text-3xl font-semibold text-[#163D32] sm:text-4xl">
-            Standards Built Around Trust & Comfort
+            Operating Standards Built Around Trust
           </h2>
         </Reveal>
 
@@ -280,7 +281,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 6. How it works */}
+      {/* How it works */}
       <section className="bg-[#163D32] py-20 text-[#FAF8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center">
@@ -315,7 +316,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 7. Meet our team */}
+      {/* Meet our team */}
       <section id="team" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -360,7 +361,7 @@ export function HomeClient() {
                   <p className="mt-4 text-sm leading-relaxed text-[#556058]">{member.bio}</p>
                 </div>
                 {member.linkedin && (
-                  <div className="mt-4 pt-3 border-t border-[#E2DDD0]/70">
+                  <div className="mt-4 border-t border-[#E2DDD0]/70 pt-3">
                     <a
                       href={member.linkedin}
                       target="_blank"
@@ -378,7 +379,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 8. Company gallery */}
+      {/* Gallery preview (6 items) */}
       <section className="border-y border-[#E2DDD0] bg-[#F2EFE7]/55 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -403,8 +404,8 @@ export function HomeClient() {
             </Link>
           </Reveal>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {GALLERY_ITEMS.slice(0, 4).map((item, idx) => (
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {GALLERY_ITEMS.slice(0, 6).map((item, idx) => (
               <Reveal key={item.id} delay={idx * 0.05}>
                 <figure className="overflow-hidden rounded-2xl border border-[#E2DDD0] bg-[#FAF8F3]">
                   <div className="aspect-4/3 overflow-hidden">
@@ -429,34 +430,35 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 9. Careers section */}
+      {/* Technology & Careers */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <Reveal>
           <div className="overflow-hidden rounded-3xl border border-[#C6A46C]/40 bg-[#163D32] px-6 py-12 text-[#FAF8F3] sm:px-12 sm:py-16">
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
-                Careers & Campus Hiring
+                Technology & Careers
               </p>
               <h2 className="mt-2 font-serif text-3xl font-semibold sm:text-4xl">
-                Grow Your Career With RSP
+                Building the Technology Behind Better Wellness Experiences
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[#FAF8F3]/85 sm:text-base">
-                Join our growing team and work on meaningful projects across technology, business
-                operations, analytics and customer experience.
+                At RSP, we are exploring digital solutions for service discovery, appointment
+                management, operational efficiency and business analytics—creating meaningful
+                3-month internship opportunities for engineering and analytics students.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link
-                  href="/careers/#openings"
+                  href="/technology/"
                   className="inline-flex items-center gap-2 rounded-full bg-[#C6A46C] px-6 py-3 text-sm font-semibold text-[#0F2B23] transition-colors hover:bg-[#E5D4B3]"
                 >
-                  Explore Opportunities
+                  Explore Technology
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/careers/#internships"
+                  href="/careers/"
                   className="inline-flex items-center gap-2 rounded-full border border-[#FAF8F3]/40 px-6 py-3 text-sm font-medium text-[#FAF8F3] transition-colors hover:bg-[#FAF8F3]/10"
                 >
-                  Internship Programme
+                  View Careers
                 </Link>
               </div>
             </div>
@@ -464,37 +466,62 @@ export function HomeClient() {
         </Reveal>
       </section>
 
-      {/* 10. Customer reviews (Transparent early-stage commitment — no fake reviews) */}
-      <section className="border-t border-[#E2DDD0] bg-[#F2EFE7]/45 py-16">
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
-              Client Feedback
-            </p>
-            <h2 className="mt-2 font-serif text-2xl font-semibold text-[#163D32] sm:text-3xl">
-              Verified Reviews Published After Real Sessions
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#556058]">
-              We do not publish synthetic testimonials or fabricated ratings. As our {COMPANY.founded}{" "}
-              Delhi NCR clients complete their sessions, verified feedback will appear right here.
-              Recently experienced RSP Wellness? Share your thoughts with our care team.
-            </p>
-            <div className="mt-6">
-              <a
-                href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(
-                  "RSP Wellness — Client Session Feedback"
-                )}`}
-                className="inline-flex items-center gap-2 rounded-full border border-[#163D32]/30 bg-[#FAF8F3] px-5 py-2.5 text-xs font-semibold text-[#163D32] hover:border-[#163D32]"
-              >
-                <Mail className="h-3.5 w-3.5 text-[#C6A46C]" />
-                Share Genuine Feedback
-              </a>
+      {/* FAQs Accordion */}
+      <section className="border-t border-[#E2DDD0] bg-[#F2EFE7]/45 py-20">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
+                FAQs
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-semibold text-[#163D32]">
+                Frequently Asked Questions
+              </h2>
             </div>
+            <Link
+              href="/faq/"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#163D32] hover:text-[#C6A46C]"
+            >
+              All FAQs
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </Reveal>
+
+          <div className="mt-8 space-y-3">
+            {FAQS.slice(0, 5).map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={faq.question}
+                  className="overflow-hidden rounded-2xl border border-[#E2DDD0] bg-[#FAF8F3]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left"
+                  >
+                    <span className="font-serif text-base font-semibold text-[#163D32]">
+                      {faq.question}
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-[#163D32] transition-transform ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="border-t border-[#E2DDD0]/70 px-6 py-4 text-sm text-[#556058]">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* 11. Contact section */}
+      {/* Contact section */}
       <section id="contact" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-5 space-y-6">
@@ -576,15 +603,12 @@ export function HomeClient() {
                 <MessageCircle className="h-4 w-4 text-[#C6A46C]" />
                 Message on WhatsApp
               </a>
-              <a
-                href="https://maps.google.com/?q=Connaught+Place+New+Delhi"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/booking/"
                 className="inline-flex items-center gap-2 rounded-full border border-[#163D32]/30 px-5 py-3 text-sm font-medium text-[#163D32] hover:bg-[#F2EFE7]"
               >
-                <MapPin className="h-4 w-4 text-[#C6A46C]" />
-                View Delhi NCR Map
-              </a>
+                Request Appointment
+              </Link>
             </div>
           </Reveal>
 

@@ -36,7 +36,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-serif text-base font-semibold text-[#E5D4B3]">Quick Links</h3>
+            <h3 className="font-serif text-base font-semibold text-[#E5D4B3]">Company</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F3]/85">
               <li>
                 <Link href="/" className="hover:text-[#C6A46C]">
@@ -59,8 +59,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/booking/" className="hover:text-[#C6A46C]">
-                  Book Appointment
+                <Link href="/life-at-rsp/" className="hover:text-[#C6A46C]">
+                  Life at RSP
+                </Link>
+              </li>
+              <li>
+                <Link href="/technology/" className="hover:text-[#C6A46C]">
+                  Technology at RSP
                 </Link>
               </li>
               <li>
@@ -86,12 +91,17 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li className="pt-2 border-t border-[#FAF8F3]/15">
+                <Link href="/booking/" className="font-medium text-[#E5D4B3] hover:text-[#C6A46C]">
+                  Request Appointment
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
             <h3 className="font-serif text-base font-semibold text-[#E5D4B3]">
-              Careers & Policies
+              Careers & Governance
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F3]/85">
               <li>
@@ -100,13 +110,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/careers/#apply" className="hover:text-[#C6A46C]">
-                  Apply Now
-                </Link>
-              </li>
-              <li>
-                <Link href="/careers/#verify" className="hover:text-[#C6A46C]">
-                  Verify Certificate
+                <Link href="/campus-hiring/" className="hover:text-[#C6A46C]">
+                  Campus Hiring (TPOs)
                 </Link>
               </li>
               <li>
@@ -142,6 +147,16 @@ export function Footer() {
               <li>
                 <Link href="/cancellation-policy/" className="hover:text-[#C6A46C]">
                   Cancellation Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/recruitment-policy/" className="hover:text-[#C6A46C]">
+                  Recruitment Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/security/" className="hover:text-[#C6A46C]">
+                  Security Contact
                 </Link>
               </li>
             </ul>

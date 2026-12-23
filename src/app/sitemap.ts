@@ -12,11 +12,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/gallery/",
     "/booking/",
     "/careers/",
+    "/careers/software-development-intern/",
+    "/careers/data-analyst-intern/",
+    "/campus-hiring/",
+    "/life-at-rsp/",
+    "/technology/",
     "/contact/",
     "/faq/",
     "/privacy-policy/",
     "/terms-and-conditions/",
     "/cancellation-policy/",
+    "/recruitment-policy/",
+    "/security/",
   ];
 
   return routes.map((route) => ({

@@ -1,34 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, HeartHandshake, ShieldCheck, Sparkles, Users } from "lucide-react";
-import { COMPANY } from "@/data/site";
+import { ArrowRight, CheckCircle2, Compass, HeartHandshake, ShieldCheck, Sparkles, Target } from "lucide-react";
+import { COMPANY, COMPANY_MILESTONES, CORE_VALUES, TEAM_MEMBERS } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about RSP Wellness—founded in 2026 in Delhi NCR to provide transparent, hygienic home massage and wellness centre services.",
+    "Company overview, mission, vision, core values, leadership, and milestone journey of RSP Wellness in Delhi NCR.",
 };
 
-const OBJECTIVES = [
-  {
-    title: "Consistent Hygiene & Preparation",
-    body: "Freshly laundered organic cotton linens, sanitized equipment, and sealed botanical oils for every single appointment.",
-    icon: Sparkles,
-  },
-  {
-    title: "Dual-Mode Convenience",
-    body: "Choose between calm, sound-insulated treatment suites in Connaught Place or punctual home visits across Delhi NCR.",
-    icon: HeartHandshake,
-  },
-  {
-    title: "Vetted Specialists & Conduct",
-    body: "A cohesive 10–12 member team of trained therapists, hygiene leads, and coordinators prioritizing client comfort and privacy.",
-    icon: ShieldCheck,
-  },
-];
-
 export default function AboutPage() {
+  const leaders = TEAM_MEMBERS.filter((m) => m.department === "Leadership");
+
   return (
     <div className="pb-20">
       <section className="border-b border-[#E2DDD0] bg-[#163D32] py-16 text-[#FAF8F3] sm:py-20">
@@ -47,107 +31,170 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Company Overview & Story */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <Reveal>
+        <div className="grid items-start gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-6 space-y-4 text-sm leading-relaxed text-[#202823]/85 sm:text-base">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A46C]">
+              Our Story
+            </p>
             <h2 className="font-serif text-3xl font-semibold text-[#163D32]">
-              Why We Started RSP Wellness
+              Why We Established RSP Wellness
             </h2>
-            <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#202823]/85 sm:text-base">
-              <p>
-                Finding trustworthy, unhurried wellness care in a fast-moving metropolitan region
-                like {COMPANY.headquarters} often meant navigating inconsistent hygiene, unclear
-                pricing, or long commutes.
-              </p>
-              <p>
-                We built {COMPANY.name} to combine calm sanctuary hospitality with reliable
-                operations. Clients can book a 30-minute head or foot session between meetings,
-                schedule a 60-minute Swedish, Deep Tissue, or Aromatherapy massage at home, or bring
-                guided wellness sessions into their office.
-              </p>
-              <p>
-                Today, our core group of <strong>{COMPANY.teamSizeLabel}</strong> manages therapy
-                delivery, hygiene quality, client scheduling, and campus mentorship programs
-                across {COMPANY.serviceAreas.join(", ")}.
-              </p>
-            </div>
+            <p>
+              Finding trustworthy, unhurried wellness care in {COMPANY.headquarters} often meant
+              navigating inconsistent hygiene, unclear pricing, or inconvenient travel.
+            </p>
+            <p>
+              We established {COMPANY.name} to combine calm sanctuary hospitality with reliable
+              operations. Clients can schedule a 30-minute head or foot session between meetings,
+              book a 60-minute full-body therapy at home, visit our Connaught Place centre, or bring
+              guided wellness programmes to their office.
+            </p>
           </Reveal>
 
-          <Reveal delay={0.08}>
-            <div className="overflow-hidden rounded-3xl border border-[#E2DDD0] bg-[#F2EFE7]">
-              <img
-                src="/images/team-rsp.jpg"
-                alt="RSP Wellness team at our Delhi NCR reception"
-                className="aspect-16/10 w-full object-cover"
-              />
+          <Reveal delay={0.08} className="lg:col-span-6">
+            <div className="rounded-3xl border border-[#E2DDD0] bg-white/90 p-6 sm:p-8">
+              <h3 className="font-serif text-xl font-semibold text-[#163D32]">
+                Company Overview
+              </h3>
+              <dl className="mt-4 divide-y divide-[#E2DDD0] text-sm">
+                {[
+                  ["Business Name", COMPANY.name],
+                  ["Category", COMPANY.businessType],
+                  ["Establishment Year", COMPANY.founded],
+                  ["Operating Region", COMPANY.headquarters],
+                  ["Team Size", COMPANY.teamSizeLabel],
+                  ["Business Model", COMPANY.businessModel],
+                  ["Official Email", COMPANY.email],
+                ].map(([label, val]) => (
+                  <div key={label} className="flex justify-between gap-4 py-2.5">
+                    <dt className="text-[#556058]">{label}</dt>
+                    <dd className="text-right font-medium text-[#163D32]">{val}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </Reveal>
         </div>
       </section>
 
+      {/* Mission & Vision */}
       <section className="border-y border-[#E2DDD0] bg-[#F2EFE7]/55 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-3xl font-semibold text-[#163D32]">
-            Our Operating Principles
-          </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {OBJECTIVES.map((obj, idx) => {
-              const Icon = obj.icon;
-              return (
-                <Reveal key={obj.title} delay={idx * 0.06}>
-                  <div className="h-full rounded-3xl border border-[#E2DDD0] bg-[#FAF8F3] p-6">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#163D32] text-[#C6A46C]">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="mt-4 font-serif text-xl font-semibold text-[#163D32]">
-                      {obj.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#556058]">{obj.body}</p>
-                  </div>
-                </Reveal>
-              );
-            })}
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-2">
+          <div className="rounded-3xl border border-[#E2DDD0] bg-[#FAF8F3] p-8">
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#163D32] text-[#C6A46C]">
+              <Target className="h-5 w-5" />
+            </div>
+            <h2 className="mt-4 font-serif text-2xl font-semibold text-[#163D32]">Our Mission</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#556058]">
+              To make professional wellness services more accessible through responsible service
+              delivery, transparent communication, strict hygiene standards, and convenient
+              technology.
+            </p>
+          </div>
+          <div className="rounded-3xl border border-[#E2DDD0] bg-[#FAF8F3] p-8">
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#163D32] text-[#C6A46C]">
+              <Compass className="h-5 w-5" />
+            </div>
+            <h2 className="mt-4 font-serif text-2xl font-semibold text-[#163D32]">Our Vision</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#556058]">
+              To build a trusted wellness brand in India that combines attentive personal care with
+              thoughtful digital experiences and meaningful career opportunities.
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-[#E2DDD0] bg-white/80 p-8 sm:p-10">
-          <div className="grid gap-8 md:grid-cols-2 md:items-center">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#C6A46C]">
-                Coverage & Presence
-              </p>
-              <h2 className="mt-2 font-serif text-2xl font-semibold text-[#163D32] sm:text-3xl">
-                Serving Individuals & Corporates Across {COMPANY.headquarters}
-              </h2>
-              <ul className="mt-5 space-y-2.5 text-sm text-[#202823]/85">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#163D32]" />
-                  <span>Wellness Centre: {COMPANY.address}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#163D32]" />
-                  <span>Home Services: {COMPANY.serviceAreas.join(", ")}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Users className="h-4 w-4 text-[#163D32]" />
-                  <span>Active Team: {COMPANY.teamSizeLabel}</span>
-                </li>
-              </ul>
+      {/* Core Values */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <h2 className="font-serif text-3xl font-semibold text-[#163D32]">Core Values</h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {CORE_VALUES.map((val) => (
+            <div
+              key={val.title}
+              className="rounded-2xl border border-[#E2DDD0] bg-white/80 p-5"
+            >
+              <h3 className="font-serif text-lg font-semibold text-[#163D32]">{val.title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#556058]">{val.description}</p>
             </div>
-            <div className="flex flex-wrap gap-3 md:justify-end">
+          ))}
+        </div>
+      </section>
+
+      {/* Leadership & Journey */}
+      <section className="border-t border-[#E2DDD0] bg-[#F2EFE7]/45 py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
+          <div>
+            <h2 className="font-serif text-3xl font-semibold text-[#163D32]">
+              Leadership & Founding Team
+            </h2>
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              {leaders.map((leader) => (
+                <div
+                  key={leader.id}
+                  className="rounded-3xl border border-[#E2DDD0] bg-white p-6 flex items-start gap-4"
+                >
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#C6A46C]/60 bg-[#163D32] font-serif text-lg font-semibold text-[#E5D4B3]">
+                    {leader.initials}
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-xl font-semibold text-[#163D32]">
+                      {leader.name}
+                    </h3>
+                    <p className="text-xs font-medium text-[#C6A46C]">{leader.designation}</p>
+                    <p className="mt-2 text-sm text-[#556058]">{leader.bio}</p>
+                    <p className="mt-1 text-xs text-[#202823]/75">{leader.responsibility}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="font-serif text-3xl font-semibold text-[#163D32]">
+              Company Journey & Milestones
+            </h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {COMPANY_MILESTONES.map((ms) => (
+                <div
+                  key={ms.phase}
+                  className="rounded-2xl border border-[#E2DDD0] bg-[#FAF8F3] p-5"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#C6A46C]">
+                    {ms.phase}
+                  </p>
+                  <h3 className="mt-2 font-serif text-lg font-semibold text-[#163D32]">
+                    {ms.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#556058]">{ms.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-[#E2DDD0] bg-white p-8 flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1">
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#C6A46C]">
+                <HeartHandshake className="h-4 w-4" />
+                Explore Further
+              </p>
+              <p className="font-serif text-xl font-semibold text-[#163D32]">
+                Meet our 11-member team or explore campus partnerships
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
               <Link
                 href="/team/"
-                className="rounded-full border border-[#163D32] px-6 py-3 text-sm font-medium text-[#163D32] hover:bg-[#163D32]/5"
+                className="rounded-full border border-[#163D32] px-5 py-2.5 text-sm font-medium text-[#163D32] hover:bg-[#163D32]/5"
               >
-                Meet Our Team
+                Our Team
               </Link>
               <Link
-                href="/booking/"
-                className="inline-flex items-center gap-2 rounded-full bg-[#163D32] px-6 py-3 text-sm font-medium text-[#FAF8F3] hover:bg-[#0F2B23]"
+                href="/campus-hiring/"
+                className="inline-flex items-center gap-2 rounded-full bg-[#163D32] px-5 py-2.5 text-sm font-medium text-[#FAF8F3] hover:bg-[#0F2B23]"
               >
-                Book a Session
+                Campus Recruitment
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

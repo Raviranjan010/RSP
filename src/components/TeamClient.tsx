@@ -61,6 +61,9 @@ export function TeamClient() {
                 </div>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-[#556058]">{member.bio}</p>
+              <p className="mt-2 text-xs text-[#202823]/75">
+                <strong className="text-[#163D32]">Focus:</strong> {member.responsibility}
+              </p>
             </div>
 
             {member.linkedin && (
