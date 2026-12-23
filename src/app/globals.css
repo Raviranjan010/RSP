@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --rsp-forest: #163D32;
+  --rsp-forest-dark: #0F2B23;
+  --rsp-gold: #C6A46C;
+  --rsp-gold-soft: #E5D4B3;
+  --rsp-ivory: #FAF8F3;
+  --rsp-ivory-alt: #F2EFE7;
+  --rsp-charcoal: #202823;
+  --rsp-muted: #556058;
+  --rsp-border: #E2DDD0;
+  --font-playfair: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-inter: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@theme inline {
+  --color-forest: var(--rsp-forest);
+  --color-forest-dark: var(--rsp-forest-dark);
+  --color-gold: var(--rsp-gold);
+  --color-gold-soft: var(--rsp-gold-soft);
+  --color-ivory: var(--rsp-ivory);
+  --color-ivory-alt: var(--rsp-ivory-alt);
+  --color-charcoal: var(--rsp-charcoal);
+  --color-muted: var(--rsp-muted);
+  --color-border: var(--rsp-border);
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--rsp-ivory);
+  color: var(--rsp-charcoal);
+  font-family: var(--font-inter);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-playfair);
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background-color: #163D32;
+  color: #FAF8F3;
+}
